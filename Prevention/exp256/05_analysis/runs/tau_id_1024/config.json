@@ -1,0 +1,63 @@
+{
+ "name": "tau_id_1024",
+ "purpose": "1순위 목표는 보호본 합성이 원본 합성과 육안으로 달라 보이는 것. 1024 에서 τ_vae 를 0.65→0.20 까지 내렸지만(L∞ 45→88) Qwen·Klein 둘 다 육안 교란이 없었다. 그런데 그 16회 전부 h_id=max(0,s_id−0.65)=0 이었다 — VAE 항이 미는 섭동만으로 s_id 가 0.43~0.63 까지 저절로 내려가 ID 제약이 공짜로 충족됐고, 따라서 ID 항은 손실에 한 번도 기여하지 않았다. τ_id 를 내리는 것은 세기 조절이 아니라 꺼져 있던 항을 켜는 것이다.",
+ "question": "1024 에서 ID 항을 실제로 켜면(τ_id 0.15) Qwen 보호합성이 육안으로 달라지는가. 달라진다면 τ_vae 와 τ_id 중 어느 쪽이 그 일을 하는가.",
+ "script": "/data2/deepfake/DeepFake_Prevention/Prevention/attack_cw_unbounded.py",
+ "python": "/home/deepfake/miniforge3/envs/instantid/bin/python",
+ "src_dir": "/data2/deepfake/face_swap_dataset/source_celeba",
+ "out_root": "/data2/deepfake/exp256/runs/tau_id_1024/out",
+ "ids_file": "/data2/deepfake/exp256/runs/tau_id_1024/ids_main.txt",
+ "gpus": [
+  0,
+  1
+ ],
+ "need_mib": 26000,
+ "pairs_csv": null,
+ "pairs_canon": "/data2/deepfake/exp256/csv/clean_celeba.csv",
+ "final_eval": false,
+ "common": {
+  "eps": 8.0,
+  "eot_k": 4,
+  "eot_min": 0.25,
+  "steps": 800,
+  "bsearch": 10,
+  "c_init": 1000,
+  "lr": 0.003,
+  "seed": 7730,
+  "es_patience": 8,
+  "es_tol": 0.005,
+  "log_steps": 0,
+  "r50_only": true,
+  "w_vae": 1.0,
+  "w_id": 1.0
+ },
+ "cells": [
+  {
+   "tag": "J_V20I15",
+   "tau_vae": 0.2,
+   "tau_id": 0.15,
+   "intent": {
+    "why": "극단 모서리. 두 항을 다 최대로 켠다. 여기서도 Qwen 이 안 깨지면 1024 에서 τ 조절로는 못 깬다는 결론이고 다른 수를 찾아야 한다"
+   }
+  },
+  {
+   "tag": "H_V65I15",
+   "tau_vae": 0.65,
+   "tau_id": 0.15,
+   "intent": {
+    "why": "τ_id 단독. τ_vae 는 현행 0.65 로 두고 ID 항만 켠다. J 와 비교하면 어느 축이 일을 하는지 갈린다"
+   }
+  }
+ ],
+ "manual": {
+  "A3": "두 항 모두 켠다(w_vae=w_id=1). 1024 의 기존 16회 전부 h_id=max(0,s_id-0.65)=0 이어서 ID 항이 손실에 기여한 적이 없다. 이번 변수는 tau_id 이고, J 는 tau_vae 도 함께 내려 상호작용을 본다. 어느 축인지는 H(tau_vae 현행 0.65 고정)와의 대조로 가린다.",
+  "A4": "파일럿 생략. 칸 2개·4장뿐이고 설정이 오늘 완주한 tau_vae_1024 와 tau 두 값 외에 전부 동일하다. OOM·라운드 소요는 그 16회로 이미 확인됐다(889s/라운드 A6000, 430s Blackwell).",
+  "B3": "이미지 4장 = tau_vae_1024 와 같은 목록(img00000011/19/28/38). 같은 세트라 오늘 만든 tau_id 0.65 열 네 칸과 바로 겹쳐 볼 수 있다. 1024 원본합성 기준선은 11/19/38 에서 두 모델 모두 유효함을 확인했다(ArcFace cos 0.367~0.817, FAR=0.1% 임계 0.238). img00000028 의 1024 원본합성은 아직 없어 이번에 함께 만든다. 20장 확인은 다음 단계로 미룬다.",
+  "C1": "비교군 없음. 우리 설정 내부의 tau 격자다. 비교 기준은 같은 이미지의 1024 원본합성(clean)이다.",
+  "C2": "제약 미달성(viol>0) 이미지는 버리지 않고 개수를 보고한다. tau_id 0.15 는 bsearch=10 상한에 걸려 미달성이 나올 수 있다.",
+  "C3": "답하는 질문: 1024 에서 ID 항을 실제로 켰을 때 보호본 합성이 육안으로 달라지는가, 그리고 그 효과가 tau_id 몫인가 tau_vae 몫인가. 256 결과나 CIDR 의 절대값은 답하지 않는다.",
+  "D1": "스왑 모델 2종: qwen2511(20스텝·CFG4.0·입력을 무조건 1024 로 리사이즈), klein9b(4스텝·guidance1.0). 둘 다 torch.manual_seed(0) 고정이라 보호 전후 차이는 입력 탓이다. 기본 추론 설정 불변.",
+  "F1": "결론은 CelebA-HQ 4쌍·1024px 한정. n=4 라 수치의 크기는 신뢰하지 말고 방향만 읽는다. 1차 판정은 육안이며, 원본합성이 소스를 못 담은 이미지(ArcFace cos<0.238)는 판정에서 제외한다 — 256 에서 20장 중 Qwen 1장·Klein 2장이 그 사유로 무효였다.",
+  "F2": "bsearch=10 은 2026-11-05 사용자 결정. rounds_run 과 viol 을 함께 보고한다. 1순위 판정 기준은 '원본합성과 보호본합성이 육안으로 다른가'이고, PSNR·L_inf 는 그 대가로 병기한다."
+ }
+}

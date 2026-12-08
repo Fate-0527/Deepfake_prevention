@@ -1,0 +1,5 @@
+pair_id,source,target
+c256,/tmp/res1024/src/c256.png,/tmp/res1024/src/tgt.png
+c1024,/tmp/res1024/src/c1024.png,/tmp/res1024/src/tgt.png
+p256,/tmp/res1024/src/p256.png,/tmp/res1024/src/tgt.png
+p1024,/tmp/res1024/src/p1024.png,/tmp/res1024/src/tgt.png

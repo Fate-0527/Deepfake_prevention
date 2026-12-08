@@ -1,0 +1,56 @@
+{
+ "name": "eot_ablate",
+ "purpose": "EOT 절제. 프로젝트 전체 438건이 eot_k=4·eot_min=0.25 단일 설정이라 EOT 가 최종 CIDR 에 기여하는지에 대한 대조군이 존재하지 않는다. 2026-11-05 기존 보호본 20장 측정에서 현행 설정의 실약점은 kps 이동(+0.003~0.013)이 아니라 리사이즈(0.25배에서 +0.060)로 확인됐고, 현행 EOT 는 바로 그 축을 겨냥하고 있다. 다만 그 보호본들이 리사이즈 EOT 로 학습된 것이라 증거가 순환이므로, 끈 경우와 더 센 경우를 같은 조건에서 돌려 비교한다.",
+ "question": "eot_k 를 1 로 끄면 최종 CIDR 이 얼마나 떨어지는가, eot_min 을 0.10 으로 더 세게 걸면 남은 리사이즈 취약성(+0.060)이 줄고 CIDR 이 오르는가, 그 대가로 화질·시간은 얼마나 드는가.",
+ "script": "/data2/deepfake/DeepFake_Prevention/Prevention/attack_cw_unbounded.py",
+ "python": "/home/deepfake/miniforge3/envs/instantid/bin/python",
+ "src_dir": "/data2/deepfake/exp256/src256/celeba",
+ "out_root": "/data2/deepfake/exp256/runs/eot_ablate/out",
+ "gpus": [0, 1],
+ "need_mib": 6000,
+ "pairs_csv": null,
+ "pairs_canon": "/data2/deepfake/exp256/csv/clean_celeba.csv",
+ "final_eval": false,
+ "common": {
+  "eps": 8.0,
+  "eot_min": 0.25,
+  "steps": 800,
+  "bsearch": 10,
+  "c_init": 1000,
+  "lr": 0.003,
+  "seed": 7730,
+  "es_patience": 8,
+  "es_tol": 0.005,
+  "log_steps": 0,
+  "r50_only": true,
+  "tau_vae": 0.65,
+  "tau_id": 0.65,
+  "w_vae": 1.0,
+  "w_id": 1.0
+ },
+ "cells": [
+  {"tag": "A_k1",    "eot_k": 1, "intent": {"why": "EOT 완전 제거. eot_views 는 k<=1 에서 원본 1개만 반환하므로 뷰 평균이 항등이 된다"}},
+  {"tag": "B_k4m25", "eot_k": 4, "eot_min": 0.25, "intent": {"why": "현행 설정. confirm20 자산은 bsearch=40 이라 직접 비교 불가 — bsearch=10 으로 다시 돌려 기준선을 만든다"}},
+  {"tag": "D_k4m10", "eot_k": 4, "eot_min": 0.10, "intent": {"why": "같은 변환을 더 세게. 0.10 배까지 축소하는 뷰를 섞어 남은 리사이즈 취약성을 겨냥한다"}}
+ ],
+ "ids_file": "/data2/deepfake/exp256/runs/eot_ablate/ids_main.txt",
+ "pilot": {
+  "cells": ["A_k1", "B_k4m25", "D_k4m10"],
+  "ids_file": "/data2/deepfake/exp256/runs/eot_ablate/ids_pilot.txt",
+  "override": {},
+  "why": "2장으로 세 칸의 eot 설정이 json args 에 제대로 기록되는지와 장당 소요를 확인한다. A_k1 은 처음 쓰는 경로라 특히 확인이 필요하다."
+ },
+ "swap_models": ["qwen2511", "klein9b"],
+ "baselines": [],
+ "manual": {
+  "A3": "두 항 모두 켠다(w_vae=w_id=1). 이번 변수는 eot_k·eot_min 뿐이고 tau 는 확정 설정 0.65/0.65 로 고정한다.",
+  "A4": "파일럿 2장으로 json args 의 eot_k/eot_min 기록과 장당 소요만 본다. A_k1 경로가 처음이라 viol 과 라운드 수도 확인한다.",
+  "B3": "이미지 20장 = confirm20 과 동일 목록. CIDR 분모(clean 스왑)를 confirm20/swaps 에서 재사용하기 위해서다. 타깃 짝은 csv/clean_celeba.csv 정본(역순)을 쓴다.",
+  "C1": "비교군 없음. 이번 실험은 우리 설정 내부의 절제이므로 외부 방어와 비교하지 않는다.",
+  "C2": "제약 미달성(viol>0) 이미지는 버리지 않고 개수를 보고한다. 보호본은 최선해(best-iterate)다.",
+  "C3": "답하는 질문: EOT 유무·강도가 CIDR·화질·시간에 주는 효과. tau 최적성이나 해상도 문제는 답하지 않는다.",
+  "D1": "스왑 모델 2종: qwen2511(VAE 화이트박스), klein9b. 기본 추론 설정 불변. 4종을 쓰지 않는 이유는 절제 방향만 보면 되고 qwen 은 Blackwell 1장을 길게 점유하기 때문이다.",
+  "F1": "결론은 CelebA-HQ 20쌍·256px·DiT 2종 한정. 1024 로 전이된다는 보장은 없다 — EOT 리사이즈는 112 크롭 전에 전체 이미지에 걸리므로 입력 해상도에 따라 상대 세기가 달라진다.",
+  "F2": "bsearch=10 은 2026-11-05 사용자 결정. 라운드 상한에 걸려 과충족될 수 있으므로 rounds_run 을 함께 보고하고, bsearch=40 자산(confirm20·main_c065)과 섭동량을 직접 비교하지 않는다."
+ }
+}

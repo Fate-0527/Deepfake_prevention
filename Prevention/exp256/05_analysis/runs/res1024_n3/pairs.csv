@@ -1,0 +1,13 @@
+pair_id,source,target
+img00000011_c256,/tmp/res1024n3/src/img00000011_c256.png,/tmp/res1024n3/src/img00000011_tgt.png
+img00000011_c1024,/tmp/res1024n3/src/img00000011_c1024.png,/tmp/res1024n3/src/img00000011_tgt.png
+img00000011_p256,/tmp/res1024n3/src/img00000011_p256.png,/tmp/res1024n3/src/img00000011_tgt.png
+img00000011_p1024,/tmp/res1024n3/src/img00000011_p1024.png,/tmp/res1024n3/src/img00000011_tgt.png
+img00000019_c256,/tmp/res1024n3/src/img00000019_c256.png,/tmp/res1024n3/src/img00000019_tgt.png
+img00000019_c1024,/tmp/res1024n3/src/img00000019_c1024.png,/tmp/res1024n3/src/img00000019_tgt.png
+img00000019_p256,/tmp/res1024n3/src/img00000019_p256.png,/tmp/res1024n3/src/img00000019_tgt.png
+img00000019_p1024,/tmp/res1024n3/src/img00000019_p1024.png,/tmp/res1024n3/src/img00000019_tgt.png
+img00000038_c256,/tmp/res1024n3/src/img00000038_c256.png,/tmp/res1024n3/src/img00000038_tgt.png
+img00000038_c1024,/tmp/res1024n3/src/img00000038_c1024.png,/tmp/res1024n3/src/img00000038_tgt.png
+img00000038_p256,/tmp/res1024n3/src/img00000038_p256.png,/tmp/res1024n3/src/img00000038_tgt.png
+img00000038_p1024,/tmp/res1024n3/src/img00000038_p1024.png,/tmp/res1024n3/src/img00000038_tgt.png
