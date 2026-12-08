@@ -1,0 +1,21 @@
+************** Received arguments **************
+seed: 7730
+model_path: runwayml/stable-diffusion-v1-5
+vae_model_path: stabilityai/sd-vae-ft-mse
+unet_config: utils/unet/unet_config15.json
+pretrained_ip_adapter_path: utils/unet/ip_adapter/ip-adapter_sd15.bin
+image_encoder_path: h94/IP-Adapter
+pretrained_arcface50_path: models/arcface50_checkpoint.tar
+pretrained_arcface100_path: models/arcface100_checkpoint.tar
+save_path: /data2/deepfake/exp256/pilot/fs_raw_8/total_iter30/step_size1.0/noise_clamp8
+resize_shape: 256
+proj_func: l1
+attn_func: l2
+attn_threshold: 0.2
+mtcnn_func: False
+arc_func: cosine
+total_iter: 30
+noise_clamp: 8
+step_size: 1.0
+image_path: /data2/deepfake/exp256/pilot/src256
+

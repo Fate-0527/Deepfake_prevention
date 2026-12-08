@@ -1,0 +1,5 @@
+model,n_measured,total_sec,sec_per_image,n_records
+qwen2509,1000,67393,67.39,5
+qwen2511,1000,68881,68.88,5
+klein4b,1200,2059,1.72,6
+klein9b,1200,3292,2.74,6

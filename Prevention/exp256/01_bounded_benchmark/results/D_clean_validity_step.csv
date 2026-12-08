@@ -1,0 +1,3 @@
+model,n,ISM_mean,ISM_median,below_th_pct
+qwen2511,20,0.6263,0.6308,5.0
+klein9b,20,0.5285,0.5087,20.0

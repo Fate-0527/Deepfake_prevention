@@ -1,0 +1,7 @@
+cond,name,n_measured,total_sec,sec_per_image,min_per_200,n_records,device
+ours8,Ours 200 e8(구tau),400,7160,17.90,59.7,2,Blackwell RTX6000
+fs8,FaceShield eps8,200,1096,5.48,18.3,2,로컬 A6000
+fs12,FaceShield eps12,200,1038,5.19,17.3,1,로컬 A6000
+init,Initiative,200,6,0.03,0.1,1,로컬 A6000
+anti,Anti-Forgery,200,1734,8.67,28.9,1,로컬 A6000
+dfrap,DF-RAP,200,82,0.41,1.4,1,로컬 A6000
