@@ -1,0 +1,136 @@
+{
+ "name": "texmask",
+ "purpose": "질감 마스킹이 같은 제약에서 육안 가시성을 낮추는지 확인한다. 각 항 단독의 육안 경계(τ=0.70)에서 보며, 효과가 있으면 경계가 더 깊은 쪽으로 밀린다.",
+ "question": "τ 0.70 을 고정한 채 tex_mask 를 켜면(평탄한 면의 섭동에 더 큰 벌점) 총 섭동량(L2)이 늘더라도 눈에는 덜 띄는가.",
+ "script": "/data2/deepfake/DeepFake_Prevention/Prevention/attack_cw_unbounded.py",
+ "python": "/home/deepfake/miniforge3/envs/instantid/bin/python",
+ "src_dir": "/data2/deepfake/exp256/src256/celeba",
+ "out_root": "/data2/deepfake/exp256/runs/texmask/out",
+ "gpus": [
+  0,
+  1
+ ],
+ "need_mib": 6000,
+ "pairs_csv": null,
+ "common": {
+  "eps": 8.0,
+  "eot_k": 4,
+  "eot_min": 0.25,
+  "steps": 800,
+  "bsearch": 40,
+  "c_init": 1000,
+  "lr": 0.003,
+  "seed": 7730,
+  "es_patience": 8,
+  "es_tol": 0.005,
+  "log_steps": 0,
+  "r50_only": true
+ },
+ "cells": [
+  {
+   "tag": "VAE070_off",
+   "tau_vae": 0.7,
+   "tau_id": 0.0,
+   "w_vae": 1.0,
+   "w_id": 0.0,
+   "tex_mask": 0.0,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "ID070_off",
+   "tau_vae": 0.7,
+   "tau_id": 0.7,
+   "w_vae": 0.0,
+   "w_id": 1.0,
+   "tex_mask": 0.0,
+   "intent": {
+    "vae": "off"
+   }
+  },
+  {
+   "tag": "VAE070_m010",
+   "tau_vae": 0.7,
+   "tau_id": 0.0,
+   "w_vae": 1.0,
+   "w_id": 0.0,
+   "tex_mask": 0.1,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "ID070_m010",
+   "tau_vae": 0.7,
+   "tau_id": 0.7,
+   "w_vae": 0.0,
+   "w_id": 1.0,
+   "tex_mask": 0.1,
+   "intent": {
+    "vae": "off"
+   }
+  },
+  {
+   "tag": "VAE070_m002",
+   "tau_vae": 0.7,
+   "tau_id": 0.0,
+   "w_vae": 1.0,
+   "w_id": 0.0,
+   "tex_mask": 0.02,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "ID070_m002",
+   "tau_vae": 0.7,
+   "tau_id": 0.7,
+   "w_vae": 0.0,
+   "w_id": 1.0,
+   "tex_mask": 0.02,
+   "intent": {
+    "vae": "off"
+   }
+  }
+ ],
+ "ids_file": "/data2/deepfake/exp256/runs/texmask/ids_main.txt",
+ "pilot": {
+  "cells": [
+   "VAE070_m002"
+  ],
+  "ids_file": "/data2/deepfake/exp256/runs/texmask/ids_pilot1.txt",
+  "override": {},
+  "why": "마스킹이 가장 강한 칸(대비 5.8배). 평탄한 면의 비용이 크게 올라 제약 달성이 어려워질 수 있어 viol=0 과 L2 증가폭을 먼저 확인한다."
+ },
+ "reference": {
+  "desc": "term_isolation — tex_mask 외 모든 설정 동일. VAE070_off/ID070_off 가 거기 VAE_070/ID_p070 과 같아야 한다(재현성 점검)",
+  "script": "/data2/deepfake/exp256/runs/term_isolation/config.json",
+  "must_match": [
+   "steps",
+   "lr",
+   "c_init",
+   "seed",
+   "bsearch",
+   "es_patience",
+   "es_tol",
+   "eot_k",
+   "eot_min",
+   "eps",
+   "r50_only"
+  ],
+  "same_ids_file": "/data2/deepfake/exp256/runs/term_isolation/ids_main.txt"
+ },
+ "manual": {
+  "A3": "바뀌는 것은 tex_mask 하나. 항을 끄는 것은 가중치로만(VAE 군 w_id=0, ID 군 w_vae=0). tex_mask=0 이면 코드가 wmap=None 으로 두어 비용이 기존과 완전히 동일하다.",
+  "A4": "파일럿에서 마스킹이 가장 강한 칸의 viol=0 으로 확인. 평탄면 비용이 올라 달성이 어려워질 수 있다.",
+  "B3": "3장 — boundary_fine·term_isolation 과 같은 이미지라 세 실험을 이어 볼 수 있다.",
+  "C1": "칸 사이에 바뀌는 것은 tex_mask 하나. τ·steps·lr·bsearch·seed·EOT·이미지 모두 고정. tex_mask=0 칸은 term_isolation 과 동일 설정이라 같은 값이 나와야 한다.",
+  "C2": "제약 미달성 칸은 해석에서 제외하고 따로 보고한다. 마스킹이 강하면 달성 실패가 나올 수 있다.",
+  "C3": "답하는 질문: 질감 마스킹이 같은 제약에서 가시성을 낮추는가. 판정은 육안이며 L2 는 오히려 늘 것으로 예상된다(효율 좋은 자리를 비싸게 만들기 때문). L2 증가 대비 가시성 감소가 이득인지는 눈으로 판단한다.",
+  "D1": "해당 없음 — 생성만 하고 스왑·CIDR 은 하지 않는다.",
+  "F1": "결론은 3장·τ 0.70·단일 항에 한정. 다른 τ 나 두 항을 함께 켰을 때는 답하지 않는다.",
+  "F2": "tex_mask 는 비용항의 가중치일 뿐 제약(τ)이나 손실 구조를 바꾸지 않는다. 원조 C&W 의 거리 척도를 가중 L2 로 바꾸는 것이며, 논문 §II.D 가 척도 선택을 열어둔 범위 안이다."
+ },
+ "note": "tex_mask 는 wmap = 1/(국소표준편차 + tex_mask). 값이 작을수록 마스킹이 강하다. 본 데이터의 국소 표준편차는 5~95% 분위가 0.0055~0.1286 이라 평탄 대 질감 가중치 대비는 tex_mask 0.02 에서 5.8배, 0.1 에서 2.2배, 0.7 에서는 1.17배로 사실상 효과가 없다."
+}

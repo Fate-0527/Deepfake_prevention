@@ -1,0 +1,177 @@
+{
+ "name": "boundary_fine",
+ "purpose": "각 항 단독의 가시성 경계를 0.05 간격으로 좁힌다. term_isolation 은 0.90 다음이 0.70 이라 그 사이(0.80 등)가 비어 있었고, 판정 결과 두 항 모두 0.70 근처가 경계로 나와 그 위쪽 구간의 해상도가 필요해졌다.",
+ "question": "τ_vae 0.95~0.75, τ_id 0.95~0.75 에서 각 항 단독의 노이즈가 어느 지점부터 육안에 보이기 시작하는가.",
+ "script": "/data2/deepfake/DeepFake_Prevention/Prevention/attack_cw_unbounded.py",
+ "python": "/home/deepfake/miniforge3/envs/instantid/bin/python",
+ "src_dir": "/data2/deepfake/exp256/src256/celeba",
+ "out_root": "/data2/deepfake/exp256/runs/boundary_fine/out",
+ "gpus": [
+  0,
+  1
+ ],
+ "need_mib": 6000,
+ "pairs_csv": null,
+ "common": {
+  "eps": 8.0,
+  "eot_k": 4,
+  "eot_min": 0.25,
+  "steps": 800,
+  "bsearch": 40,
+  "c_init": 1000,
+  "lr": 0.003,
+  "seed": 7730,
+  "es_patience": 8,
+  "es_tol": 0.005,
+  "log_steps": 0,
+  "r50_only": true
+ },
+ "cells": [
+  {
+   "tag": "VAE_095",
+   "tau_vae": 0.95,
+   "tau_id": 0.0,
+   "w_vae": 1.0,
+   "w_id": 0.0,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "VAE_090",
+   "tau_vae": 0.9,
+   "tau_id": 0.0,
+   "w_vae": 1.0,
+   "w_id": 0.0,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "VAE_085",
+   "tau_vae": 0.85,
+   "tau_id": 0.0,
+   "w_vae": 1.0,
+   "w_id": 0.0,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "VAE_080",
+   "tau_vae": 0.8,
+   "tau_id": 0.0,
+   "w_vae": 1.0,
+   "w_id": 0.0,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "VAE_075",
+   "tau_vae": 0.75,
+   "tau_id": 0.0,
+   "w_vae": 1.0,
+   "w_id": 0.0,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "ID_095",
+   "tau_vae": 0.7,
+   "tau_id": 0.95,
+   "w_vae": 0.0,
+   "w_id": 1.0,
+   "intent": {
+    "vae": "off"
+   }
+  },
+  {
+   "tag": "ID_090",
+   "tau_vae": 0.7,
+   "tau_id": 0.9,
+   "w_vae": 0.0,
+   "w_id": 1.0,
+   "intent": {
+    "vae": "off"
+   }
+  },
+  {
+   "tag": "ID_085",
+   "tau_vae": 0.7,
+   "tau_id": 0.85,
+   "w_vae": 0.0,
+   "w_id": 1.0,
+   "intent": {
+    "vae": "off"
+   }
+  },
+  {
+   "tag": "ID_080",
+   "tau_vae": 0.7,
+   "tau_id": 0.8,
+   "w_vae": 0.0,
+   "w_id": 1.0,
+   "intent": {
+    "vae": "off"
+   }
+  },
+  {
+   "tag": "ID_075",
+   "tau_vae": 0.7,
+   "tau_id": 0.75,
+   "w_vae": 0.0,
+   "w_id": 1.0,
+   "intent": {
+    "vae": "off"
+   }
+  }
+ ],
+ "ids_file": "/data2/deepfake/exp256/runs/boundary_fine/ids_main.txt",
+ "pilot": {
+  "cells": [
+   "VAE_095",
+   "ID_095"
+  ],
+  "ids_file": "/data2/deepfake/exp256/runs/boundary_fine/ids_pilot1.txt",
+  "override": {},
+  "why": "가장 느슨한 두 칸. 제약이 거의 걸리지 않아 섭동이 0 에 수렴하거나 조기 종료가 1~2 라운드에 끝날 위험이 있다. viol=0 달성과 섭동이 0 이 아닌지를 확인한다."
+ },
+ "reference": {
+  "desc": "term_isolation (같은 steps/lr/c_init/seed/EOT/이미지) — 0.90 칸이 양쪽에 중복되어 재현성 점검이 된다",
+  "script": "/data2/deepfake/exp256/runs/term_isolation/config.json",
+  "must_match": [
+   "steps",
+   "lr",
+   "c_init",
+   "seed",
+   "bsearch",
+   "es_patience",
+   "es_tol",
+   "eot_k",
+   "eot_min",
+   "eps",
+   "r50_only"
+  ],
+  "same_ids_file": "/data2/deepfake/exp256/runs/term_isolation/ids_main.txt"
+ },
+ "manual": {
+  "A3": "항을 끄는 것은 가중치로만. VAE 군 w_id=0(intent.id=off), ID 군 w_vae=0(intent.vae=off). 꺼진 항의 τ 는 손실·달성판정 어디에도 쓰이지 않는다.",
+  "A4": "파일럿에서 가장 느슨한 두 칸(0.95)의 viol=0 과 섭동이 0 이 아님을 확인.",
+  "B3": "3장 — term_isolation 과 같은 이미지라 두 실험을 이어 붙여 하나의 곡선으로 볼 수 있다.",
+  "C1": "칸 사이에 바뀌는 것은 τ 하나. term_isolation 과도 steps·lr·bsearch·seed·EOT·이미지가 모두 같아 직접 이어진다. 0.90 칸은 양쪽에 있어 같은 값이 나와야 하며, 어긋나면 재현성 문제다.",
+  "C2": "제약 미달성 칸은 해석에서 제외하고 따로 보고한다.",
+  "C3": "답하는 질문: 각 항 단독의 가시성 경계 위치. 두 항을 함께 켰을 때나 방어 성능은 답하지 않는다.",
+  "D1": "해당 없음 — 생성만 하고 스왑·CIDR 은 하지 않는다.",
+  "F1": "결론은 3장·단일 항·0.95~0.75 범위에 한정. 판정은 육안이며 >8% 나 LPIPS 같은 수치 지표는 ID 항의 윤곽 왜곡을 잡지 못하는 것이 확인됐으므로 보조로만 쓴다.",
+  "F2": "한 항을 끄는 것은 경계를 가리기 위한 절제이지 최종 설정이 아니다."
+ },
+ "note_dist": {
+  "0.95": "요구 거리 16%",
+  "0.90": "요구 거리 22%",
+  "0.85": "요구 거리 27%",
+  "0.80": "요구 거리 32%",
+  "0.75": "요구 거리 35%"
+ }
+}

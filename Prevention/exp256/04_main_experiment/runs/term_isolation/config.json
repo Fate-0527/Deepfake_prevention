@@ -1,0 +1,212 @@
+{
+ "name": "term_isolation",
+ "purpose": "두 항을 하나씩만 켜고 각각 어디까지 내려야 노이즈가 육안에 보이는지 찾는다. 49칸 격자는 τ_id ≤ -0.05(요구 거리 72% 이상)뿐이라 ID 항이 늘 강하게 켜진 상태였고 전 칸이 보였다. ID 를 끄면 τ_vae 0.70 까지 안 보인다는 것까지 확인됐다.",
+ "question": "(1) VAE 단독은 τ_vae 를 어디까지 내려야 보이는가. (2) ID 단독은 τ_id 를 어디까지 내려야 보이는가. (3) 같은 요구 거리에서 두 항의 노이즈 비용이 다른가.",
+ "script": "/data2/deepfake/DeepFake_Prevention/Prevention/attack_cw_unbounded.py",
+ "python": "/home/deepfake/miniforge3/envs/instantid/bin/python",
+ "src_dir": "/data2/deepfake/exp256/src256/celeba",
+ "out_root": "/data2/deepfake/exp256/runs/term_isolation/out",
+ "gpus": [
+  0,
+  1
+ ],
+ "need_mib": 6000,
+ "pairs_csv": null,
+ "common": {
+  "eps": 8.0,
+  "eot_k": 4,
+  "eot_min": 0.25,
+  "steps": 800,
+  "bsearch": 40,
+  "c_init": 1000,
+  "lr": 0.003,
+  "seed": 7730,
+  "es_patience": 8,
+  "es_tol": 0.005,
+  "log_steps": 0,
+  "r50_only": true
+ },
+ "cells": [
+  {
+   "tag": "VAE_090",
+   "tau_vae": 0.9,
+   "tau_id": 0.0,
+   "w_vae": 1.0,
+   "w_id": 0.0,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "VAE_070",
+   "tau_vae": 0.7,
+   "tau_id": 0.0,
+   "w_vae": 1.0,
+   "w_id": 0.0,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "VAE_060",
+   "tau_vae": 0.6,
+   "tau_id": 0.0,
+   "w_vae": 1.0,
+   "w_id": 0.0,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "VAE_050",
+   "tau_vae": 0.5,
+   "tau_id": 0.0,
+   "w_vae": 1.0,
+   "w_id": 0.0,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "VAE_040",
+   "tau_vae": 0.4,
+   "tau_id": 0.0,
+   "w_vae": 1.0,
+   "w_id": 0.0,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "VAE_030",
+   "tau_vae": 0.3,
+   "tau_id": 0.0,
+   "w_vae": 1.0,
+   "w_id": 0.0,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "VAE_020",
+   "tau_vae": 0.2,
+   "tau_id": 0.0,
+   "w_vae": 1.0,
+   "w_id": 0.0,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "VAE_010",
+   "tau_vae": 0.1,
+   "tau_id": 0.0,
+   "w_vae": 1.0,
+   "w_id": 0.0,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "ID_p090",
+   "tau_vae": 0.7,
+   "tau_id": 0.9,
+   "w_vae": 0.0,
+   "w_id": 1.0,
+   "intent": {
+    "vae": "off"
+   }
+  },
+  {
+   "tag": "ID_p070",
+   "tau_vae": 0.7,
+   "tau_id": 0.7,
+   "w_vae": 0.0,
+   "w_id": 1.0,
+   "intent": {
+    "vae": "off"
+   }
+  },
+  {
+   "tag": "ID_p050",
+   "tau_vae": 0.7,
+   "tau_id": 0.5,
+   "w_vae": 0.0,
+   "w_id": 1.0,
+   "intent": {
+    "vae": "off"
+   }
+  },
+  {
+   "tag": "ID_p030",
+   "tau_vae": 0.7,
+   "tau_id": 0.3,
+   "w_vae": 0.0,
+   "w_id": 1.0,
+   "intent": {
+    "vae": "off"
+   }
+  },
+  {
+   "tag": "ID_p010",
+   "tau_vae": 0.7,
+   "tau_id": 0.1,
+   "w_vae": 0.0,
+   "w_id": 1.0,
+   "intent": {
+    "vae": "off"
+   }
+  },
+  {
+   "tag": "ID_m005",
+   "tau_vae": 0.7,
+   "tau_id": -0.05,
+   "w_vae": 0.0,
+   "w_id": 1.0,
+   "intent": {
+    "vae": "off"
+   }
+  }
+ ],
+ "ids_file": "/data2/deepfake/exp256/runs/term_isolation/ids_main.txt",
+ "pilot": {
+  "cells": [
+   "VAE_010",
+   "ID_m005"
+  ],
+  "ids_file": "/data2/deepfake/exp256/runs/term_isolation/ids_pilot1.txt",
+  "override": {},
+  "why": "양 축에서 가장 깊은 칸(가장 오래 걸리고 제약 달성이 가장 어려움). viol=0 달성과 조기 종료 동작, 본 실험 시간 추정을 확인한다."
+ },
+ "reference": {
+  "desc": "1단계 7x7 격자 (s1_worker.sh) — 같은 steps/lr/c_init/seed/EOT",
+  "script": "/data2/deepfake/exp256/s1_worker.sh",
+  "must_match": [
+   "steps",
+   "lr",
+   "c_init",
+   "seed",
+   "eot_k",
+   "eot_min"
+  ],
+  "same_ids_file": null
+ },
+ "manual": {
+  "A3": "항을 끄는 것은 가중치로만 한다. VAE 군은 w_id=0(intent.id=off), ID 군은 w_vae=0(intent.vae=off) — preflight 가 대조. 꺼진 항의 τ 값은 손실·달성판정 어디에도 쓰이지 않는다(코드에서 w=0 이면 viol 기여도 0).",
+  "A4": "파일럿에서 양 축 최심 칸(VAE 0.10, ID -0.05)의 viol=0 으로 확인.",
+  "B3": "3장 — 육안 판정용. img00000028 은 기존 VAE 단독 프로브(0.95~0.70)와 같은 이미지라 연속성이 있고, img00000047(가장 어둡고 단순한 배경)·img00000009(남성, 중간 밝기)를 더해 밝기 54~115, 배경 복잡도 σ 24~85 로 퍼뜨렸다. 1장은 그 이미지 특성에 휘둘릴 위험이 있다.",
+  "C1": "칸 사이에 바뀌는 것은 τ 하나뿐. 두 군은 켜는 항만 다르고 steps·lr·bsearch·seed·EOT·이미지가 모두 같다. τ=0.90/0.70/0.50/0.30/0.10 다섯 지점에서 두 군이 같은 값을 가지므로 같은 요구 거리끼리 짝지어 비교된다.",
+  "C2": "제약 미달성 칸은 해석에서 제외하고 따로 보고한다.",
+  "C3": "답하는 질문: 각 항 단독의 가시성 경계, 그리고 같은 요구 거리에서의 노이즈 비용 차이. 방어(CIDR)는 답하지 않는다.",
+  "D1": "해당 없음 — 생성만 하고 스왑·CIDR 은 하지 않는다. 안 보이는 구간을 좁힌 뒤 그 구간에서만 CIDR 을 잰다.",
+  "F1": "결론은 3장·단일 항·이 τ 범위에 한정. 두 항을 함께 켰을 때의 노이즈는 이 실험이 답하지 않는다(상호작용은 49칸 격자에서 음수였다).",
+  "F2": "한 항을 끄는 것은 원인 분리를 위한 절제이지 최종 설정 제안이 아니다. DiT 는 ArcFace 를 쓰지 않으므로 VAE 항은 최종 설정에서 켠다."
+ },
+ "note_pairs": {
+  "0.9": "요구 거리 22%",
+  "0.7": "요구 거리 39%",
+  "0.5": "요구 거리 50%",
+  "0.3": "요구 거리 59%",
+  "0.1": "요구 거리 67%"
+ }
+}

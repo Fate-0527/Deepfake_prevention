@@ -1,0 +1,2 @@
+cond,n,PSNR,SSIM,LPIPS,Linf_mean,Linf_median,Linf_max,mean_abs_delta,L2
+Ours τ0.65/0.65 (141장),141,44.93,0.9841,0.0081,20.15,19,39,0.718,2.4766

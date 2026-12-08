@@ -1,0 +1,27 @@
+{
+ "name": "extra_base",
+ "out_root": "/data2/deepfake/exp256/runs/extra_base/prot",
+ "ids_file": "/data2/deepfake/exp256/val/ids_extra.txt",
+ "pairs_canon": "/data2/deepfake/exp256/csv/pairs_extra_celeba.csv",
+ "cells": [
+  {
+   "tag": "fs8"
+  },
+  {
+   "tag": "fs12"
+  },
+  {
+   "tag": "init"
+  },
+  {
+   "tag": "anti"
+  },
+  {
+   "tag": "dfrap"
+  }
+ ],
+ "pilot": {
+  "cells": [],
+  "ids_file": "/data2/deepfake/exp256/val/ids_extra.txt"
+ }
+}

@@ -1,0 +1,3 @@
+cond,n,PSNR,SSIM,LPIPS,Linf_mean,Linf_median,Linf_max,mean_abs_delta,L2
+J0,3,47.68,0.9902,0.0066,15.67,16,16,0.507,1.8161
+J2,3,47.57,0.9901,0.0066,16.67,17,18,0.513,1.8401

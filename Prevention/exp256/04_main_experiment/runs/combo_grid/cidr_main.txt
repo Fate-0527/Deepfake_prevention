@@ -1,0 +1,71 @@
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+model ignore: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/1k3d68.onnx landmark_3d_68
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+model ignore: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/2d106det.onnx landmark_2d_106
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+model ignore: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/genderage.onnx genderage
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/glintr100.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/scrfd_10g_bnkps.onnx detection [1, 3, '?', '?'] 127.5 128.0
+set det-size: (320, 320)
+
+[ArcFace] clean ISM 0.3581  (n=3)
+칸               n    ISM↓   CIDR↑
+C_V085_I085     3  0.3290   0.043
+C_V085_I080     3  0.3015   0.081
+C_V085_I075     3  0.3037   0.078
+C_V085_I070     3  0.2932   0.092
+C_V085_I065     3  0.2728   0.117
+C_V080_I085     3  0.3009   0.082
+C_V080_I080     3  0.2977   0.086
+C_V080_I075     3  0.2890   0.097
+C_V080_I070     3  0.2734   0.117
+C_V080_I065     3  0.2729   0.117
+C_V075_I085     3  0.2971   0.087
+C_V075_I080     3  0.2946   0.090
+C_V075_I075     3  0.2802   0.108
+C_V075_I070     3  0.2789   0.110
+C_V075_I065     3  0.2658   0.126
+C_V070_I085     3  0.2932   0.092
+C_V070_I080     3  0.2899   0.096
+C_V070_I075     3  0.2813   0.107
+C_V070_I070     3  0.2726   0.118
+C_V070_I065     3  0.2538   0.140
+C_V065_I085     3  0.2800   0.109
+C_V065_I080     3  0.2722   0.118
+C_V065_I075     3  0.2750   0.115
+C_V065_I070     3  0.2675   0.124
+C_V065_I065     3  0.2565   0.137
+
+[IR-SE50] clean ISM 0.4743  (n=3)
+칸               n    ISM↓   CIDR↑
+C_V085_I085     3  0.4727   0.003
+C_V085_I080     3  0.4479   0.048
+C_V085_I075     3  0.4533   0.039
+C_V085_I070     3  0.4379   0.065
+C_V085_I065     3  0.4354   0.069
+C_V080_I085     3  0.4615   0.024
+C_V080_I080     3  0.4513   0.042
+C_V080_I075     3  0.4368   0.067
+C_V080_I070     3  0.4421   0.058
+C_V080_I065     3  0.4347   0.070
+C_V075_I085     3  0.4524   0.040
+C_V075_I080     3  0.4464   0.051
+C_V075_I075     3  0.4467   0.050
+C_V075_I070     3  0.4204   0.093
+C_V075_I065     3  0.4301   0.078
+C_V070_I085     3  0.4312   0.076
+C_V070_I080     3  0.4344   0.071
+C_V070_I075     3  0.4199   0.094
+C_V070_I070     3  0.4153   0.101
+C_V070_I065     3  0.4004   0.123
+C_V065_I085     3  0.4129   0.105
+C_V065_I080     3  0.4133   0.104
+C_V065_I075     3  0.4011   0.122
+C_V065_I070     3  0.4001   0.124
+C_V065_I065     3  0.3979   0.127
+
+-> /data2/deepfake/exp256/runs/combo_grid/swaps/klein9b/cidr_main.json
+
+[주의] 이미지 3장 — 선별용입니다. 칸 사이 순위는 이 수치로 확정하지 말고 후보를 20장으로 재생성해 다시 재십시오.

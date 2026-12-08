@@ -1,0 +1,31 @@
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+model ignore: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/1k3d68.onnx landmark_3d_68
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+model ignore: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/2d106det.onnx landmark_2d_106
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+model ignore: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/genderage.onnx genderage
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/glintr100.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/scrfd_10g_bnkps.onnx detection [1, 3, '?', '?'] 127.5 128.0
+set det-size: (320, 320)
+
+[ArcFace] clean ISM 0.5432  (n=20)
+  PSR 임계값  EER 0.123  FAR=1% 0.171  FAR=0.1% 0.238
+칸               n    ISM↓   CIDR↑   PSR↑     EER  FAR=1% FAR=0.1%
+(clean)        20  0.5432       -           0.0%    0.0%   10.0%
+C_V070_I065    20  0.4066   0.230           5.0%   10.0%   20.0%
+C_V085_I075    20  0.4687   0.140           0.0%    5.0%   10.0%
+C_V075_I070    20  0.4329   0.195           5.0%   10.0%   15.0%
+C_V065_I065    20  0.3811   0.262           5.0%   15.0%   20.0%
+
+[IR-SE50] clean ISM 0.6287  (n=20)
+  PSR 임계값  EER 0.187  FAR=1% 0.244  FAR=0.1% 0.322
+칸               n    ISM↓   CIDR↑   PSR↑     EER  FAR=1% FAR=0.1%
+(clean)        20  0.6287       -           0.0%    0.0%    0.0%
+C_V070_I065    20  0.5286   0.212           0.0%    5.0%   10.0%
+C_V085_I075    20  0.5714   0.134           0.0%    0.0%    0.0%
+C_V075_I070    20  0.5501   0.175           0.0%    0.0%    5.0%
+C_V065_I065    20  0.5229   0.222           0.0%    0.0%   10.0%
+
+-> /data2/deepfake/exp256/runs/confirm20/swaps/klein9b/cidr_main.json

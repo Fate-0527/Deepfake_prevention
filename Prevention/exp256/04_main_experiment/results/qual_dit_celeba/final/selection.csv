@@ -1,0 +1,12 @@
+tier,model,pair_id,note
+A,klein9b,img00000146,비교군5종=Clean; Ours만 헤어·얼굴·나이인상 전부 변화 (최강)
+A,klein9b,img00000149,비교군5종=Clean; Ours만 여성화·긴머리(타깃 특징 유입)
+A,klein9b,img00000011,비교군5종=Clean; Ours 얼굴형·나이 변화 (중간)
+A,klein9b,img00000114,비교군5종=Clean; Ours 더 마르고 나이든 얼굴 (중간)
+B,qwen2511,img00000031,비교군5종=Clean; Ours 주름·노화 (중간)
+B,qwen2511,img00000221,Ours 표정·피부톤 변화; Anti-Forgery도 미소 변화 (약)
+C,klein9b,img00000101,Ours 가장 크게 변화; Initiative도 일부 변화
+C,klein9b,img00000092,Ours 얼굴 변화; DF-RAP도 약간 변화
+C,klein9b,img00000064,Ours 머리·얼굴 변화; Initiative·DF-RAP도 머리 생김
+C,klein9b,img00000110,Ours 긴머리·얼굴 변화; Initiative도 긴머리
+C,klein9b,img00000138,Ours 얼굴 변화; Initiative도 변화
