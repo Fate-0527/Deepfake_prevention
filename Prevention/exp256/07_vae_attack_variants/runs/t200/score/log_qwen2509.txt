@@ -1,0 +1,32 @@
+2026-11-15 06:56:37.467745: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-11-15 06:56:37.673288: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:485] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-11-15 06:56:37.752098: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:8454] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-11-15 06:56:37.775170: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1452] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-11-15 06:56:37.922141: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX512_FP16 AVX_VNNI AMX_TILE AMX_INT8 AMX_BF16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-11-15 06:56:39.039929: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+2026-11-15 06:56:44.178156: E external/local_xla/xla/stream_executor/cuda/cuda_driver.cc:266] failed call to cuInit: CUDA_ERROR_NO_DEVICE: no CUDA-capable device is detected
+2026-11-15 06:56:44.178266: I external/local_xla/xla/stream_executor/cuda/cuda_diagnostics.cc:135] retrieving CUDA diagnostic information for host: ryu-KNU03
+2026-11-15 06:56:44.178278: I external/local_xla/xla/stream_executor/cuda/cuda_diagnostics.cc:142] hostname: ryu-KNU03
+2026-11-15 06:56:44.178379: I external/local_xla/xla/stream_executor/cuda/cuda_diagnostics.cc:166] libcuda reported version is: 580.178.4
+2026-11-15 06:56:44.178432: I external/local_xla/xla/stream_executor/cuda/cuda_diagnostics.cc:170] kernel reported version is: 580.178.4
+2026-11-15 06:56:44.178436: I external/local_xla/xla/stream_executor/cuda/cuda_diagnostics.cc:249] kernel version seems to match DSO: 580.178.4
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+model ignore: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/1k3d68.onnx landmark_3d_68
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+model ignore: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/2d106det.onnx landmark_2d_106
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+model ignore: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/genderage.onnx genderage
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/glintr100.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/scrfd_10g_bnkps.onnx detection [1, 3, '?', '?'] 127.5 128.0
+set det-size: (320, 320)
+[   856s] qwen2509/clean  누적 FR 797s · IR-SE50 60s · 화소 0s
+[  1416s] qwen2509/dfrap  누적 FR 1181s · IR-SE50 119s · 화소 116s
+[  1980s] qwen2509/fs8  누적 FR 1568s · IR-SE50 178s · 화소 233s
+[  2547s] qwen2509/fs12  누적 FR 1959s · IR-SE50 237s · 화소 350s
+[  3097s] qwen2509/init  누적 FR 2337s · IR-SE50 296s · 화소 465s
+[  3625s] qwen2509/anti  누적 FR 2698s · IR-SE50 351s · 화소 577s
+[  4026s] qwen2509/cmua  누적 FR 2970s · IR-SE50 388s · 화소 669s
+완료 4026s -> /data2/deepfake/exp256/runs/t200/score/qwen2509.csv

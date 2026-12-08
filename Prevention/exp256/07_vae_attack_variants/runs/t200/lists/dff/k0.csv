@@ -1,0 +1,14 @@
+pair_id,source,target
+img00000229,/data2/deepfake/exp256/src256/celeba/img00000229.png,/data2/deepfake/exp256/tgt256/celeba/img00029785.png
+img00000230,/data2/deepfake/exp256/src256/celeba/img00000230.png,/data2/deepfake/exp256/tgt256/celeba/img00029784.png
+img00000231,/data2/deepfake/exp256/src256/celeba/img00000231.png,/data2/deepfake/exp256/tgt256/celeba/img00029783.png
+img00000232,/data2/deepfake/exp256/src256/celeba/img00000232.png,/data2/deepfake/exp256/tgt256/celeba/img00029782.png
+img00000233,/data2/deepfake/exp256/src256/celeba/img00000233.png,/data2/deepfake/exp256/tgt256/celeba/img00029781.png
+img00000234,/data2/deepfake/exp256/src256/celeba/img00000234.png,/data2/deepfake/exp256/tgt256/celeba/img00029780.png
+img00000236,/data2/deepfake/exp256/src256/celeba/img00000236.png,/data2/deepfake/exp256/tgt256/celeba/img00029779.png
+img00000238,/data2/deepfake/exp256/src256/celeba/img00000238.png,/data2/deepfake/exp256/tgt256/celeba/img00029778.png
+img00000240,/data2/deepfake/exp256/src256/celeba/img00000240.png,/data2/deepfake/exp256/tgt256/celeba/img00029777.png
+img00000241,/data2/deepfake/exp256/src256/celeba/img00000241.png,/data2/deepfake/exp256/tgt256/celeba/img00029776.png
+img00000242,/data2/deepfake/exp256/src256/celeba/img00000242.png,/data2/deepfake/exp256/tgt256/celeba/img00029775.png
+img00000243,/data2/deepfake/exp256/src256/celeba/img00000243.png,/data2/deepfake/exp256/tgt256/celeba/img00029774.png
+img00000244,/data2/deepfake/exp256/src256/celeba/img00000244.png,/data2/deepfake/exp256/tgt256/celeba/img00029773.png

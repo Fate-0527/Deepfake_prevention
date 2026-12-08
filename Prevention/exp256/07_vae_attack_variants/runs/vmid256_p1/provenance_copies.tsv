@@ -1,0 +1,12 @@
+# vmid256_p1: swaps/<m>/clean 은 T5(t5_v035i005)·t5fill256 의 clean 합성 사본(같은 엔진·같은 짝·같은 1쌍 실행 방식)
+time	src	dst	md5
+11-17 02:36	/data2/deepfake/exp256/runs/t5_v035i005/swaps/simswap/clean/img00000025.png	/data2/deepfake/exp256/runs/vmid256_p1/swaps/simswap/clean/img00000025.png	a74ba163079dc389cc2efb858069f7c2
+11-17 02:36	/data2/deepfake/exp256/runs/t5_v035i005/swaps/blendswap/clean/img00000025.png	/data2/deepfake/exp256/runs/vmid256_p1/swaps/blendswap/clean/img00000025.png	fd63ac5a2cf2e360c2629f83e11f0033
+11-17 02:36	/data2/deepfake/exp256/runs/t5_v035i005/swaps/uniface/clean/img00000025.png	/data2/deepfake/exp256/runs/vmid256_p1/swaps/uniface/clean/img00000025.png	22d504335d2c6b9b7ad1b524e7b2e126
+11-17 02:36	/data2/deepfake/exp256/runs/t5_v035i005/swaps/instantid/clean/img00000025.png	/data2/deepfake/exp256/runs/vmid256_p1/swaps/instantid/clean/img00000025.png	7cd316e4eb515ae64d2d4b932d3848f6
+11-17 02:36	/data2/deepfake/exp256/runs/t5_v035i005/swaps/diffswap/clean/img00000025.png	/data2/deepfake/exp256/runs/vmid256_p1/swaps/diffswap/clean/img00000025.png	ab7aa2325a19e5bf7dfafcdb4583f275
+11-17 02:36	/data2/deepfake/exp256/runs/t5_v035i005/swaps/diffface/clean/img00000025.png	/data2/deepfake/exp256/runs/vmid256_p1/swaps/diffface/clean/img00000025.png	ad789e9fc094b214556979679791efef
+11-17 02:36	/data2/deepfake/exp256/runs/t5_v035i005/swaps/qwen2511/clean/img00000025.png	/data2/deepfake/exp256/runs/vmid256_p1/swaps/qwen2511/clean/img00000025.png	7c013c7f89ebaf58b61d81286ee8b031
+11-17 02:36	/data2/deepfake/exp256/runs/t5_v035i005/swaps/klein9b/clean/img00000025.png	/data2/deepfake/exp256/runs/vmid256_p1/swaps/klein9b/clean/img00000025.png	51740471f4d5a04d0ba6c246bed56df4
+11-17 02:36	/data2/deepfake/exp256/runs/t5fill256/swaps/qwen2509/clean/img00000025.png	/data2/deepfake/exp256/runs/vmid256_p1/swaps/qwen2509/clean/img00000025.png	b9f9e950f75e037513c54f0886ca5611
+11-17 02:36	/data2/deepfake/exp256/runs/t5fill256/swaps/klein4b/clean/img00000025.png	/data2/deepfake/exp256/runs/vmid256_p1/swaps/klein4b/clean/img00000025.png	fe0c26fc595800bdad8680c1d82ad79d

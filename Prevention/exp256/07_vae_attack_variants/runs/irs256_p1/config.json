@@ -1,0 +1,110 @@
+{
+ "name": "irs256_p1",
+ "plan": "사용자(11-17) 'ArcFace 인코더를 FaceShield 와 같게' → IRSE-101 단독 2칸 1장 × 10모델 파일럿. (저주파 제약은 로컬 시험에서 기각 — make_cfg 머리말)",
+ "purpose": "우리 δ 는 고주파(주기≤4px 52%)라 PSNR 이 FS12 와 같아도 SSIM .908 < .960 이고 육안 고리 무늬가 보인다. FS 와 같은 저주파 필터로 표 1 을 따라잡는지, FS 인코더로 SimSwap·DiffFace 를 뒤집는지 본다.",
+ "question": "저주파 매개화로 SSIM·LPIPS·육안 무늬가 FS12 수준이 되는가(τ_vae .35 도달·PSNR 비용 포함), IRSE-101 단독 τ_id −.15 로 SimSwap·DiffFace 가 FS12 를 넘는가, 두 효과가 겹치는가.",
+ "script": "/data2/deepfake/DeepFake_Prevention/Prevention/attack_cw_lowpass.py",
+ "python": "/home/deepfake/miniforge3/envs/instantid/bin/python",
+ "src_dir": "/data2/deepfake/exp256/src256/celeba",
+ "out_root": "/data2/deepfake/exp256/runs/irs256_p1/out",
+ "gpus": [],
+ "need_mib": 6000,
+ "pairs_csv": "/data2/deepfake/exp256/csv/clean_celeba.csv",
+ "pairs_canon": "/data2/deepfake/exp256/csv/clean_celeba.csv",
+ "final_eval": false,
+ "common": {
+  "eps": 8.0,
+  "eot_min": 0.25,
+  "steps": 800,
+  "bsearch": 10,
+  "c_init": 1000,
+  "lr": 0.003,
+  "es_patience": 8,
+  "es_tol": 0.005,
+  "log_steps": 0,
+  "r50_only": true,
+  "w_vae": 1.0,
+  "w_id": 1.0,
+  "eot_k": 4,
+  "seed": 17730
+ },
+ "cells": [
+  {
+   "tag": "IRS_IM015",
+   "tau_vae": 0.35,
+   "tau_id": -0.15,
+   "lowpass": "none",
+   "intent": {
+    "why": "신원 항을 FaceShield 와 같은 IRSE-101(b336459a, ImageNet 정규화 → nearest 112) 단독으로. τ_id −.15 = FS12 의 같은 장 IRSE-101 cos(−.13 FS100 경로 / −.15 FS50 경로). SimSwap·DiffFace 가 뒤집히는지."
+   },
+   "r50_only": false,
+   "irse_only": true
+  },
+  {
+   "tag": "IRS_IM030",
+   "tau_vae": 0.35,
+   "tau_id": -0.3,
+   "lowpass": "none",
+   "intent": {
+    "why": "같은 인코더로 더 깊게(−.30). 우리 s_i 는 EOT 4뷰 평균이라 FS 의 단일 경로 값보다 덜 듣을 수 있다 — 용량 반응."
+   },
+   "r50_only": false,
+   "irse_only": true
+  }
+ ],
+ "ids_file": "/data2/deepfake/exp256/runs/irs256_p1/ids_main.txt",
+ "pilot": {
+  "cells": [
+   "IRS_IM015"
+  ],
+  "ids_file": "/data2/deepfake/exp256/runs/irs256_p1/ids_pilot.txt",
+  "override": {},
+  "why": "1장 자체가 파일럿(사용자 규칙: 1장 × 여러 모델). 기준 칸 = T5 V035_I005 img00000025(같은 하이퍼·시드, lowpass none·r50)."
+ },
+ "reference": {
+  "desc": "t5_v035i005 — 같은 하이퍼·시드 규약(img00000025 seed 17730). r50_only 는 IRSE 칸에서 의도적으로 다름",
+  "script": "/data2/deepfake/exp256/runs/t5_v035i005/config.json",
+  "must_match": [
+   "eps",
+   "eot_min",
+   "steps",
+   "bsearch",
+   "c_init",
+   "lr",
+   "es_patience",
+   "es_tol",
+   "w_vae",
+   "w_id",
+   "eot_k"
+  ]
+ },
+ "remote": {
+  "host": "deepfake@BLACKWELL_HOST",
+  "port": "2222",
+  "python": "/home/deepfake/miniforge3/envs/instantid/bin/python",
+  "root": "/home/deepfake/exp256_assist/irs256_p1",
+  "weights": "/home/deepfake/exp256_assist/weights",
+  "antelope_root": "/home/deepfake/Proactive_Defense/InstantID-faceswap",
+  "gate": "남의 연산 작업이 없을 때만 투입 (2026-10-31 사용자 결정)",
+  "l2_tol": 0.05
+ },
+ "swap_models": [
+  "klein9b",
+  "klein4b",
+  "qwen2511",
+  "qwen2509"
+ ],
+ "baselines": [],
+ "manual": {
+  "A3": "두 칸 모두 w_vae=w_id=1, 얼굴 마스크, irse_only(IRSE-101 ImageNet 정규화 → nearest 112 = FaceShield 100 경로; r50 은 기록만), lowpass none(원본과 같은 계산). τ_vae .35, τ_id 만 다름.",
+  "A4": "IRSE-101 의 τ_id 비용은 미측정(r50 은 0.1당 ~0.3dB). viol·PSNR 로 보고 viol>0 도 버리지 않는다.",
+  "A5": "seed 17730 = T5 의 img00000025 실효 시드. 1장이라 k=0.",
+  "B3": "img00000025 ↔ 타깃 img00029973 (정본 역순 짝, decoy256_p1 pairs 사본).",
+  "C1": "비교 = T5 V035_I005 img00000025(r50 × .35/.05), FaceShield ε12(matrix256 같은 장), odeep256_p1 4칸(r50 τ 심화, 참고). clean 합성은 odeep256_p1 사본(=T5·t5fill 사본) → 모든 칸이 같은 clean 공유.",
+  "C2": "보호본은 최선해(best-iterate). 제약 미달성(viol>0) 장도 보고한다.",
+  "C3": "답하는 질문: 신원 항을 FaceShield 와 같은 IRSE-101 로 바꾸면 FS12 대비 진 칸(SimSwap·DiffFace·UniFace·VGG)이 뒤집히는가, 대신 DiT·Klein 에서 잃는 것은(1장, 후보만). 답하지 않는 것: 채택(20장 확인 필요), 표 1 화질.",
+  "D1": "스왑 10모델: DiT 4(Blackwell run_cidr_cells) + GAN·Diff 6(로컬, 사용자 11-17 지시로 남의 작업과 겹쳐도 실행 — 빈 메모리 ≥12000MiB 만 확인).",
+  "F1": "1장·256·CelebA-HQ 검증셋(val50). 파일럿이라 후보만 낸다.",
+  "F2": "bsearch 10. 무계 C&W 라 예산 정합 비교 아님. 가시성은 사용자 육안으로 정한다."
+ }
+}

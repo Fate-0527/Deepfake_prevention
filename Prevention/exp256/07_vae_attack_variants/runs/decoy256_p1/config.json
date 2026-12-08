@@ -1,0 +1,137 @@
+{
+ "name": "decoy256_p1",
+ "plan": "사용자 지시 1장 파일럿 (11-15) '디코이 방법 1장으로 실험해보자'",
+ "purpose": "무목표 신원 항은 인식기 점수만 내리고 육안으로는 같은 사람이었다(memory fr-drop-not-perceived-identity). 임베딩을 실존 다른 인물(디코이) 쪽으로 끌면 신원 인코더로 소스를 읽는 합성기가 디코이 특징을 그리는지 본다.",
+ "question": "디코이 표적 항(τ 0.30/0.50/0.70)으로 보호본 합성이 눈에 다른 사람(디코이 쪽)으로 보이는가, 무목표 항(U005)과 다른가, 보호본은 얼마나 비가시인가.",
+ "script": "/data2/deepfake/DeepFake_Prevention/Prevention/attack_cw_decoy.py",
+ "python": "/home/deepfake/miniforge3/envs/instantid/bin/python",
+ "src_dir": "/data2/deepfake/exp256/src256/celeba",
+ "out_root": "/data2/deepfake/exp256/runs/decoy256_p1/out",
+ "gpus": [],
+ "need_mib": 6000,
+ "pairs_csv": "/data2/deepfake/exp256/csv/clean_celeba.csv",
+ "pairs_canon": "/data2/deepfake/exp256/csv/clean_celeba.csv",
+ "final_eval": false,
+ "common": {
+  "eps": 8.0,
+  "eot_min": 0.25,
+  "steps": 800,
+  "bsearch": 10,
+  "c_init": 1000,
+  "lr": 0.003,
+  "es_patience": 8,
+  "es_tol": 0.005,
+  "log_steps": 0,
+  "r50_only": true,
+  "w_vae": 1.0,
+  "w_id": 1.0,
+  "eot_k": 4,
+  "seed": 17730
+ },
+ "cells": [
+  {
+   "tag": "D030",
+   "tau_id": -0.3,
+   "decoy_img": "/home/deepfake/exp256_assist/decoy256_p1/n000018_0001_01_256.png",
+   "w_vae": 0.0,
+   "r50_only": false,
+   "intent": {
+    "vae": "off",
+    "why": "디코이 표적, 약. 세 인코더 모두에서 디코이와 cos ≥ 0.30."
+   }
+  },
+  {
+   "tag": "D050",
+   "tau_id": -0.5,
+   "decoy_img": "/home/deepfake/exp256_assist/decoy256_p1/n000018_0001_01_256.png",
+   "w_vae": 0.0,
+   "r50_only": false,
+   "intent": {
+    "vae": "off",
+    "why": "디코이 표적, 중. cos ≥ 0.50 (IR-SE50 동일인 평균 .58·ArcFace .67 의 아래)."
+   }
+  },
+  {
+   "tag": "D070",
+   "tau_id": -0.7,
+   "decoy_img": "/home/deepfake/exp256_assist/decoy256_p1/n000018_0001_01_256.png",
+   "w_vae": 0.0,
+   "r50_only": false,
+   "intent": {
+    "vae": "off",
+    "why": "디코이 표적, 강. cos ≥ 0.70 — 동일인 평균 수준을 넘는다."
+   }
+  },
+  {
+   "tag": "U005",
+   "tau_id": 0.05,
+   "w_vae": 0.0,
+   "r50_only": false,
+   "intent": {
+    "vae": "off",
+    "why": "비교: 같은 앙상블 인코더의 무목표 항(소스와 cos ≤ 0.05). 디코이와 차이 = 목적함수 차이."
+   }
+  }
+ ],
+ "ids_file": "/data2/deepfake/exp256/runs/decoy256_p1/ids_main.txt",
+ "pilot": {
+  "cells": [
+   "D050"
+  ],
+  "ids_file": "/data2/deepfake/exp256/runs/decoy256_p1/ids_pilot.txt",
+  "override": {},
+  "why": "새 목적함수라 동등성 기준 없음. 스모크(80스텝, c 1000)에서 세 인코더 모두 디코이 cos 0.56 도달 확인."
+ },
+ "reference": {
+  "desc": "tau_lo256 — 같은 하이퍼·같은 1장·같은 시드(인코더만 다름)",
+  "script": "/data2/deepfake/exp256/runs/tau_lo256/config.json",
+  "must_match": [
+   "eps",
+   "eot_min",
+   "steps",
+   "bsearch",
+   "c_init",
+   "lr",
+   "es_patience",
+   "es_tol",
+   "r50_only",
+   "w_vae",
+   "w_id",
+   "eot_k",
+   "seed"
+  ],
+  "same_ids_file": "/data2/deepfake/exp256/runs/tau_lo256/ids_main.txt"
+ },
+ "remote": {
+  "host": "deepfake@BLACKWELL_HOST",
+  "port": "2222",
+  "python": "/home/deepfake/miniforge3/envs/instantid/bin/python",
+  "root": "/home/deepfake/exp256_assist/decoy256_p1",
+  "weights": "/home/deepfake/exp256_assist/weights",
+  "antelope_root": "/home/deepfake/Proactive_Defense/InstantID-faceswap",
+  "gate": "남의 연산 작업이 없을 때만 투입 (2026-10-31 사용자 결정)",
+  "l2_tol": 0.05
+ },
+ "swap_models": [
+  "klein9b",
+  "qwen2511"
+ ],
+ "baselines": [],
+ "manual": {
+  "A3": "네 칸 모두 VAE 항 끔(w_vae 0, intent vae=off), 신원 항 w_id 1 앙상블(r50 + IRSE-101 ImageNet·SimSwap 전처리). 디코이 칸은 τ_id = −목표 cos(부호 규약은 스크립트 머리말).",
+  "A4": "스모크: D050 상당이 80스텝에 min cos 0.56·viol 0. τ 0.70 도달은 viol 로 보고.",
+  "A5": "seed 17730 = tau_lo256·T5(img00000025, k=10) 와 같은 난수. 1장이라 k=0 → 17730.",
+  "B3": "타깃은 정본 csv/clean_celeba.csv 역순 짝(img00000025 → img00029973). 정렬 zip 금지.",
+  "C1": "디코이 세 칸은 목표 cos 만 다르다. U005 와는 목적함수(표적/무목표)만 다르다(같은 인코더·시드·하이퍼).",
+  "C2": "보호본은 최선해(best-iterate). viol>0 도 보고.",
+  "C3": "답하는 질문: 디코이 표적이 육안 신원 변화를 만드는가(1장, 후보만). 답하지 않는 것: 채택(20장), VAE 경로(꺼 둠).",
+  "D1": "스왑 8모델(T5 와 같은 구성): klein9b·qwen2511(DiT, Blackwell) + SimSwap·BlendSwap·UniFace·InstantID·DiffSwap·DiffFace(로컬 1쌍). 추가 지표: cos(디코이, 합성).",
+  "F1": "1장·256·CelebA-HQ(검증셋 50쌍 안). 파일럿이라 후보만 낸다.",
+  "F2": "bsearch 10. 무계 C&W 라 예산 정합 비교 아님. 가시성은 사용자 육안으로 정한다."
+ },
+ "decoy": {
+  "local": "/data2/deepfake/exp256/runs/decoy256_p1/decoy/n000018_0001_01_256.png",
+  "orig": "/data2/deepfake/face_swap_dataset/source_vgg/n000018_0001_01.png",
+  "why": "VGGFace2 정면 중년 남성 — CelebA 검증·테스트셋과 무관, 소스(아시아계 여성)와 성별·인상이 달라 그려지면 눈에 띈다. 주의: source_vgg 는 VGG 평가 후보 풀이다(그쪽 평가를 하면 이 신원은 빼야 한다)."
+ }
+}

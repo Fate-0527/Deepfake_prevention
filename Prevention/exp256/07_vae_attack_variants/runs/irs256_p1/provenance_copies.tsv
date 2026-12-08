@@ -1,0 +1,12 @@
+# irs256_p1: swaps/<m>/clean 은 odeep256_p1/swaps/<m>/clean 사본(11-17) — 그 원 출처는 아래 행
+time	src	dst	note
+11-16 23:32	/data2/deepfake/exp256/runs/t5_v035i005/swaps/simswap/clean/img00000025.png	/data2/deepfake/exp256/runs/odeep256_p1/swaps/simswap/clean/img00000025.png	clean 합성 재사용(T5 V035_I005 와 같은 clean — 같은 엔진·같은 짝)
+11-16 23:32	/data2/deepfake/exp256/runs/t5_v035i005/swaps/blendswap/clean/img00000025.png	/data2/deepfake/exp256/runs/odeep256_p1/swaps/blendswap/clean/img00000025.png	clean 합성 재사용(T5 V035_I005 와 같은 clean — 같은 엔진·같은 짝)
+11-16 23:32	/data2/deepfake/exp256/runs/t5_v035i005/swaps/uniface/clean/img00000025.png	/data2/deepfake/exp256/runs/odeep256_p1/swaps/uniface/clean/img00000025.png	clean 합성 재사용(T5 V035_I005 와 같은 clean — 같은 엔진·같은 짝)
+11-16 23:32	/data2/deepfake/exp256/runs/t5_v035i005/swaps/instantid/clean/img00000025.png	/data2/deepfake/exp256/runs/odeep256_p1/swaps/instantid/clean/img00000025.png	clean 합성 재사용(T5 V035_I005 와 같은 clean — 같은 엔진·같은 짝)
+11-16 23:32	/data2/deepfake/exp256/runs/t5_v035i005/swaps/diffswap/clean/img00000025.png	/data2/deepfake/exp256/runs/odeep256_p1/swaps/diffswap/clean/img00000025.png	clean 합성 재사용(T5 V035_I005 와 같은 clean — 같은 엔진·같은 짝)
+11-16 23:32	/data2/deepfake/exp256/runs/t5_v035i005/swaps/diffface/clean/img00000025.png	/data2/deepfake/exp256/runs/odeep256_p1/swaps/diffface/clean/img00000025.png	clean 합성 재사용(T5 V035_I005 와 같은 clean — 같은 엔진·같은 짝)
+11-16 23:32	/data2/deepfake/exp256/runs/t5_v035i005/swaps/klein9b/clean/img00000025.png	/data2/deepfake/exp256/runs/odeep256_p1/swaps/klein9b/clean/img00000025.png	clean 합성 재사용(T5 V035_I005 와 같은 clean — 같은 엔진·같은 짝)
+11-16 23:32	/data2/deepfake/exp256/runs/t5_v035i005/swaps/qwen2511/clean/img00000025.png	/data2/deepfake/exp256/runs/odeep256_p1/swaps/qwen2511/clean/img00000025.png	clean 합성 재사용(T5 V035_I005 와 같은 clean — 같은 엔진·같은 짝)
+11-16 23:32	/data2/deepfake/exp256/runs/t5fill256/swaps/qwen2509/clean/img00000025.png	/data2/deepfake/exp256/runs/odeep256_p1/swaps/qwen2509/clean/img00000025.png	clean 합성 재사용(T5 V035_I005 와 같은 clean — 같은 엔진·같은 짝)
+11-16 23:32	/data2/deepfake/exp256/runs/t5fill256/swaps/klein4b/clean/img00000025.png	/data2/deepfake/exp256/runs/odeep256_p1/swaps/klein4b/clean/img00000025.png	clean 합성 재사용(T5 V035_I005 와 같은 clean — 같은 엔진·같은 짝)

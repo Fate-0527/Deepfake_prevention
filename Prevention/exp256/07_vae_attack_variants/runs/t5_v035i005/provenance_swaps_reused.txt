@@ -1,0 +1,21 @@
+# img00000025 스왑 재사용 (tau_lo256 1쌍 실행, 같은 러너·입력)
+/data2/deepfake/exp256/runs/t5_v035i005/swaps/blendswap/clean/img00000025.png <- /data2/deepfake/exp256/runs/tau_lo256/swaps/blendswap/clean/img00000025.png
+/data2/deepfake/exp256/runs/t5_v035i005/swaps/blendswap/V035_I005/img00000025.png <- /data2/deepfake/exp256/runs/tau_lo256/swaps/blendswap/V035_I005/img00000025.png
+/data2/deepfake/exp256/runs/t5_v035i005/swaps/blendswap/V065_I065/img00000025.png <- /data2/deepfake/exp256/runs/tau_lo256/swaps/blendswap/V065_I065/img00000025.png
+/data2/deepfake/exp256/runs/t5_v035i005/swaps/diffface/clean/img00000025.png <- /data2/deepfake/exp256/runs/tau_lo256/swaps/diffface/clean/img00000025.png
+/data2/deepfake/exp256/runs/t5_v035i005/swaps/diffface/clean_r2/img00000025.png <- /data2/deepfake/exp256/runs/tau_lo256/swaps/diffface/clean_r2/img00000025.png
+/data2/deepfake/exp256/runs/t5_v035i005/swaps/diffface/V035_I005/img00000025.png <- /data2/deepfake/exp256/runs/tau_lo256/swaps/diffface/V035_I005/img00000025.png
+/data2/deepfake/exp256/runs/t5_v035i005/swaps/diffface/V065_I065/img00000025.png <- /data2/deepfake/exp256/runs/tau_lo256/swaps/diffface/V065_I065/img00000025.png
+/data2/deepfake/exp256/runs/t5_v035i005/swaps/diffswap/clean/img00000025.png <- /data2/deepfake/exp256/runs/tau_lo256/swaps/diffswap/clean/img00000025.png
+/data2/deepfake/exp256/runs/t5_v035i005/swaps/diffswap/V035_I005/img00000025.png <- /data2/deepfake/exp256/runs/tau_lo256/swaps/diffswap/V035_I005/img00000025.png
+/data2/deepfake/exp256/runs/t5_v035i005/swaps/diffswap/V065_I065/img00000025.png <- /data2/deepfake/exp256/runs/tau_lo256/swaps/diffswap/V065_I065/img00000025.png
+/data2/deepfake/exp256/runs/t5_v035i005/swaps/instantid/clean/img00000025.png <- /data2/deepfake/exp256/runs/tau_lo256/swaps/instantid/clean/img00000025.png
+/data2/deepfake/exp256/runs/t5_v035i005/swaps/instantid/V035_I005/img00000025.png <- /data2/deepfake/exp256/runs/tau_lo256/swaps/instantid/V035_I005/img00000025.png
+/data2/deepfake/exp256/runs/t5_v035i005/swaps/instantid/V065_I065/img00000025.png <- /data2/deepfake/exp256/runs/tau_lo256/swaps/instantid/V065_I065/img00000025.png
+/data2/deepfake/exp256/runs/t5_v035i005/swaps/simswap/clean/img00000025.png <- /data2/deepfake/exp256/runs/tau_lo256/swaps/simswap/clean/img00000025.png
+/data2/deepfake/exp256/runs/t5_v035i005/swaps/simswap/V035_I005/img00000025.png <- /data2/deepfake/exp256/runs/tau_lo256/swaps/simswap/V035_I005/img00000025.png
+/data2/deepfake/exp256/runs/t5_v035i005/swaps/simswap/V065_I065/img00000025.png <- /data2/deepfake/exp256/runs/tau_lo256/swaps/simswap/V065_I065/img00000025.png
+/data2/deepfake/exp256/runs/t5_v035i005/swaps/uniface/clean/img00000025.png <- /data2/deepfake/exp256/runs/tau_lo256/swaps/uniface/clean/img00000025.png
+/data2/deepfake/exp256/runs/t5_v035i005/swaps/uniface/V035_I005/img00000025.png <- /data2/deepfake/exp256/runs/tau_lo256/swaps/uniface/V035_I005/img00000025.png
+/data2/deepfake/exp256/runs/t5_v035i005/swaps/uniface/V065_I065/img00000025.png <- /data2/deepfake/exp256/runs/tau_lo256/swaps/uniface/V065_I065/img00000025.png
+# 11-12 17:1x: pairs/*.csv CRLF → DiffSwap 의 bash cut 이 타깃 경로에 \r 를 붙여 실패(2장 2회씩). LF 로 다시 쓰고 두 장의 실패 횟수를 0 으로 되돌림(원인이 csv 라서).
