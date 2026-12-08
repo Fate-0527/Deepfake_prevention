@@ -1,0 +1,4 @@
+pair_id,source,target
+img00000028,/tmp/exp256/cells/combo_grid_main/clean_src/img00000028.png,/tmp/exp256/cells/combo_grid_main/tgt/img00029970.png
+img00000009,/tmp/exp256/cells/combo_grid_main/clean_src/img00000009.png,/tmp/exp256/cells/combo_grid_main/tgt/img00029990.png
+img00000047,/tmp/exp256/cells/combo_grid_main/clean_src/img00000047.png,/tmp/exp256/cells/combo_grid_main/tgt/img00029949.png

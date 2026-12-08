@@ -1,0 +1,7 @@
+pair_id,source,target
+img00000025,/tmp/exp256/cells/fxvo256_n6_main/clean_src/img00000025.png,/tmp/exp256/cells/fxvo256_n6_main/tgt/img00029973.png
+img00000010,/tmp/exp256/cells/fxvo256_n6_main/clean_src/img00000010.png,/tmp/exp256/cells/fxvo256_n6_main/tgt/img00029989.png
+img00000039,/tmp/exp256/cells/fxvo256_n6_main/clean_src/img00000039.png,/tmp/exp256/cells/fxvo256_n6_main/tgt/img00029959.png
+img00000006,/tmp/exp256/cells/fxvo256_n6_main/clean_src/img00000006.png,/tmp/exp256/cells/fxvo256_n6_main/tgt/img00029993.png
+img00000038,/tmp/exp256/cells/fxvo256_n6_main/clean_src/img00000038.png,/tmp/exp256/cells/fxvo256_n6_main/tgt/img00029960.png
+img00000017,/tmp/exp256/cells/fxvo256_n6_main/clean_src/img00000017.png,/tmp/exp256/cells/fxvo256_n6_main/tgt/img00029983.png

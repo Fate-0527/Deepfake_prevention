@@ -1,0 +1,21 @@
+{
+ "slots": 500,
+ "identity_unique": true,
+ "max_cos_val_test": 0.331,
+ "max_cos_test_test": 0.337,
+ "same_person_hits(cos>=0.35, val 내부 제외)": [],
+ "test_gray_top3": [
+  [
+   "img00000056",
+   0.072
+  ],
+  [
+   "img00029915",
+   0.029
+  ],
+  [
+   "img00000190",
+   0.015
+  ]
+ ]
+}
