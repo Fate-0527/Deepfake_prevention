@@ -1,0 +1,103 @@
+{
+ "name": "lr_low",
+ "purpose": "lr 하단 확장. 0.5단계에서 0.003 이 격자 하단 경계에서 최적으로 나와, 더 작은 lr(0.001, 0.0003)이 더 나은지 확인한다.",
+ "question": "같은 steps·bsearch·τ·이미지에서 lr 0.001/0.0003 의 스텝별 최선 L2 곡선이 0.003 보다 낮은가. 제약 달성은 몇 스텝에 되는가.",
+ "script": "/data2/deepfake/DeepFake_Prevention/Prevention/attack_cw_unbounded.py",
+ "python": "/home/deepfake/miniforge3/envs/instantid/bin/python",
+ "src_dir": "/data2/deepfake/exp256/pilot/src256",
+ "out_root": "/data2/deepfake/exp256/runs/lr_low/out",
+ "gpus": [
+  1
+ ],
+ "need_mib": 6000,
+ "pairs_csv": null,
+ "common": {
+  "eps": 8.0,
+  "eot_k": 4,
+  "eot_min": 0.25,
+  "steps": 1600,
+  "bsearch": 5,
+  "c_init": 1000,
+  "seed": 7730,
+  "log_steps": 20,
+  "es_patience": 0,
+  "r50_only": true,
+  "w_vae": 1.0,
+  "w_id": 1.0
+ },
+ "cells": [
+  {
+   "tag": "shallow_0.001",
+   "lr": 0.001,
+   "tau_vae": 0.95,
+   "tau_id": -0.15
+  },
+  {
+   "tag": "mid_0.001",
+   "lr": 0.001,
+   "tau_vae": 0.7,
+   "tau_id": -0.35
+  },
+  {
+   "tag": "deep_0.001",
+   "lr": 0.001,
+   "tau_vae": 0.5,
+   "tau_id": -0.6
+  },
+  {
+   "tag": "shallow_0.0003",
+   "lr": 0.0003,
+   "tau_vae": 0.95,
+   "tau_id": -0.15
+  },
+  {
+   "tag": "mid_0.0003",
+   "lr": 0.0003,
+   "tau_vae": 0.7,
+   "tau_id": -0.35
+  },
+  {
+   "tag": "deep_0.0003",
+   "lr": 0.0003,
+   "tau_vae": 0.5,
+   "tau_id": -0.6
+  }
+ ],
+ "ids_file": "/data2/deepfake/exp256/runs/lr_low/ids_main.txt",
+ "pilot": {
+  "cells": [
+   "deep_0.0003"
+  ],
+  "ids_file": "/data2/deepfake/exp256/runs/lr_low/ids_pilot1.txt",
+  "override": {
+   "bsearch": 1
+  },
+  "why": "가장 위험한 칸(가장 작은 lr × 가장 깊은 τ)에서 1600스텝 안에 제약을 달성하는지(A4), [STEP] 로깅·json args 기록이 동작하는지 1라운드로 확인"
+ },
+ "reference": {
+  "desc": "0.5단계 lr 실험 (lr 0.003/0.01/0.03/0.1) — 이 실험의 비교 대상",
+  "script": "/data2/deepfake/exp256/run_s05_lr.sh",
+  "must_match": [
+   "steps",
+   "bsearch",
+   "c_init",
+   "seed",
+   "log_steps",
+   "eot_k",
+   "eot_min"
+  ],
+  "same_ids_file": "/data2/deepfake/exp256/one/id2.txt"
+ },
+ "manual": {
+  "A3": "lr 만 바꾼다. w_vae=w_id=1 로 두 항 모두 켜짐. τ_vae<1, τ_id<1 이라 두 힌지 모두 활성 가능.",
+  "A4": "파일럿에서 가장 위험한 칸(lr 0.0003 × deep τ)의 viol=0 달성 여부로 확인한다.",
+  "B3": "2장 — 0.5단계와 같은 2장을 써야 lr 간 비교가 짝지어진다. 순위가 목적이며 0.5단계에서 세 τ 모두 순위가 일치했다.",
+  "C1": "0.5단계와 바뀌는 것은 lr 하나. 이미지·τ·steps·bsearch·seed·log_steps 동일 (reference 대조로 자동 확인).",
+  "C2": "제약 미달성 칸은 결과 해석에서 제외하고 따로 보고한다.",
+  "C3": "답하는 질문: lr 0.003 이 최적인가, 아니면 더 작은 lr 이 더 낮은 L2 에 도달하는가. τ 선정과는 무관.",
+  "D1": "해당 없음 — 이 실험은 스왑·CIDR 을 하지 않는다 (L2 곡선만 본다).",
+  "F1": "결론은 이 2장·3개 τ 점·1600스텝 범위에 한정한다. 더 긴 steps 에서의 순위는 말하지 않는다.",
+  "F2": "해당 없음 — 손실함수 구성은 바꾸지 않는다."
+ },
+ "gpu_note": "10-23 21:09 본 실험 직전 GPU0 을 qwen_dwt_defense.py(타 작업, 42.5GB·연산률 100%)가 점유 → GPU1 단독으로 실행. 비교대상(0.5단계)은 GPU0 에서 돌았으나 같은 A6000·같은 시드라 비교에 영향 없음."
+}

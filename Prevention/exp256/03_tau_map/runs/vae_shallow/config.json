@@ -1,0 +1,147 @@
+{
+ "name": "vae_shallow",
+ "purpose": "ID 항을 끈 상태(w_id=0)에서 τ_vae 0.90~0.99 를 0.01 간격으로 훑어, VAE 항 단독으로 노이즈가 육안에 보이지 않기 시작하는 지점을 찾는다.",
+ "question": "VAE 항만 켰을 때 τ_vae 를 얼마나 얕게 두어야 노이즈가 안 보이는가. (방어 충분성은 이 실험이 답하지 않는다 — 2단계 CIDR 로 따로 본다)",
+ "script": "/data2/deepfake/DeepFake_Prevention/Prevention/attack_cw_unbounded.py",
+ "python": "/home/deepfake/miniforge3/envs/instantid/bin/python",
+ "src_dir": "/data2/deepfake/exp256/src256/celeba",
+ "out_root": "/data2/deepfake/exp256/runs/vae_shallow/out",
+ "gpus": [
+  0,
+  1
+ ],
+ "need_mib": 6000,
+ "pairs_csv": null,
+ "common": {
+  "eps": 8.0,
+  "eot_k": 4,
+  "eot_min": 0.25,
+  "steps": 800,
+  "bsearch": 40,
+  "c_init": 1000,
+  "lr": 0.003,
+  "seed": 7730,
+  "es_patience": 8,
+  "es_tol": 0.005,
+  "log_steps": 0,
+  "r50_only": true,
+  "w_vae": 1.0,
+  "w_id": 0.0
+ },
+ "cells": [
+  {
+   "tag": "V090_IDOFF",
+   "tau_vae": 0.9,
+   "tau_id": -0.12,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "V091_IDOFF",
+   "tau_vae": 0.91,
+   "tau_id": -0.12,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "V092_IDOFF",
+   "tau_vae": 0.92,
+   "tau_id": -0.12,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "V093_IDOFF",
+   "tau_vae": 0.93,
+   "tau_id": -0.12,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "V094_IDOFF",
+   "tau_vae": 0.94,
+   "tau_id": -0.12,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "V095_IDOFF",
+   "tau_vae": 0.95,
+   "tau_id": -0.12,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "V096_IDOFF",
+   "tau_vae": 0.96,
+   "tau_id": -0.12,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "V097_IDOFF",
+   "tau_vae": 0.97,
+   "tau_id": -0.12,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "V098_IDOFF",
+   "tau_vae": 0.98,
+   "tau_id": -0.12,
+   "intent": {
+    "id": "off"
+   }
+  },
+  {
+   "tag": "V099_IDOFF",
+   "tau_vae": 0.99,
+   "tau_id": -0.12,
+   "intent": {
+    "id": "off"
+   }
+  }
+ ],
+ "ids_file": "/data2/deepfake/exp256/runs/vae_shallow/ids_main.txt",
+ "pilot": {
+  "cells": [
+   "V099_IDOFF",
+   "V090_IDOFF"
+  ],
+  "ids_file": "/data2/deepfake/exp256/runs/vae_shallow/ids_pilot1.txt",
+  "override": {},
+  "why": "구간 양 끝을 1장씩. 0.99 는 제약이 겨우 걸리는 경계(극소 섭동에서 viol=0 이 되는지, 조기 종료가 정상 작동하는지), 0.90 은 이 구간에서 가장 깊은 칸."
+ },
+ "reference": {
+  "desc": "1단계 7x7 격자 (s1_worker.sh)",
+  "script": "/data2/deepfake/exp256/s1_worker.sh",
+  "must_match": [
+   "steps",
+   "lr",
+   "c_init",
+   "seed",
+   "eot_k",
+   "eot_min"
+  ],
+  "same_ids_file": "/data2/deepfake/exp256/val/ids6.txt"
+ },
+ "manual": {
+  "A3": "ID 항은 w_id=0 으로 끈다(τ_id 로는 꺼지지 않음 — intent 로 자동 검사). τ_id=-0.12 는 w_id=0 이라 손실·달성판정 모두에 쓰이지 않는다. τ_vae<1 이라 VAE 힌지는 활성.",
+  "A4": "파일럿에서 0.99(경계)와 0.90(가장 깊음) 두 칸의 viol=0 으로 확인.",
+  "B3": "6장 — 육안 판정용. 1단계와 같은 6장이라 격자 결과와 짝지어 비교 가능. 1장은 그 이미지 특성에 좌우될 위험이 있어 늘렸다.",
+  "C1": "칸 사이에 바뀌는 것은 τ_vae 하나. 1단계와 비교 시에는 bsearch(15 고정 → 조기 종료, 최대 40)와 w_id(1 → 0)가 의도적으로 다르다 — 1단계와의 직접 비교 대상이 아니라 이 구간 내부 비교가 목적.",
+  "C2": "제약 미달성 칸은 해석에서 제외하고 따로 보고한다.",
+  "C3": "답하는 질문: VAE 항 단독 노이즈가 어느 τ_vae 부터 안 보이는가. 방어가 충분한지는 답하지 않는다.",
+  "D1": "해당 없음 — 생성만 하고 스왑·CIDR 은 하지 않는다.",
+  "F1": "결론은 VAE 단독 · 6장 · τ_vae 0.90~0.99 범위에 한정. ID 항을 켰을 때의 노이즈는 1단계 격자를 본다. 안 보이는 τ_vae 가 방어에 충분하다는 결론은 내리지 않는다.",
+  "F2": "VAE 항은 켠다(논문의 핵심 경로). ID 항을 끄는 것은 노이즈 원인 분리를 위한 절제이지 최종 설정 제안이 아니다."
+ }
+}
