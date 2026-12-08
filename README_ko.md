@@ -28,6 +28,7 @@
 
 소스 얼굴에 보호 섭동을 넣어 얼굴 교체를 막는 선제 방어 실험 기록입니다.
 
+- **[ARCHITECTURE.md](ARCHITECTURE.md)** — 저장소 지도: 색인 → 문서 → 단계 폴더 → 서버 원본이 어떻게 이어지는지, 연구 흐름 그림
 - **[EXPERIMENTS.md](EXPERIMENTS.md)** — 연구 흐름: 단계별 질문 → 한 일 → 결과 → 결론
   (① DiffFace·DiffSwap·InstantID → ② Qwen VAE 경로 → ③ 채널 절제 → ④ 10종 벤치마크·인코더 절제 → ⑤ ε=8 논문 실험 → ⑥ exp256)
 - **[REPRODUCE.md](REPRODUCE.md)** — 재현 가이드: 서버 경로, 실행 환경, 데이터·가중치 위치, 단계별 실행 명령

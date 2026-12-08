@@ -28,6 +28,7 @@ This repository is a curated collection of various open-source frameworks and to
 
 Records of proactive face-swap defense experiments (protective perturbations on the identity source image). The documents are written in Korean.
 
+- **[ARCHITECTURE.md](ARCHITECTURE.md)** — repository map: how the index, documents, stage folders and server originals connect, with a research-flow diagram
 - **[EXPERIMENTS.md](EXPERIMENTS.md)** — research flow: question → work → results → conclusion for each stage
 - **[REPRODUCE.md](REPRODUCE.md)** — reproduction guide: server paths, environments, data/weight locations, run commands
 
