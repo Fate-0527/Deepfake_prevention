@@ -1,0 +1,16 @@
+tag,path
+clean,/data2/deepfake/exp256/src256/celeba/img00000002.png
+TD_T065,/data2/deepfake/exp256/runs/eot_ablate/out/main/B_k4m25/img00000002.png
+TD_A_V50,/data2/deepfake/exp256/runs/tau_deep_256/out/main/A_V50/img00000002.png
+TD_B_V35,/data2/deepfake/exp256/runs/tau_deep_256/out/main/B_V35/img00000002.png
+TD_C_V20,/data2/deepfake/exp256/runs/tau_deep_256/out/main/C_V20/img00000002.png
+TD_D_I35,/data2/deepfake/exp256/runs/tau_deep_256/out/main/D_I35/img00000002.png
+TD_E_V35I35,/data2/deepfake/exp256/runs/tau_deep_256/out/main/E_V35I35/img00000002.png
+TD_F_V20I20,/data2/deepfake/exp256/runs/tau_deep_256/out/main/F_V20I20/img00000002.png
+TI_V065_I065,/data2/deepfake/exp256/runs/tau_id_070/out/main/V065_I065/img00000002.png
+TI_V070_I070,/data2/deepfake/exp256/runs/tau_id_070/out/main/V070_I070/img00000002.png
+TI_V070_I050,/data2/deepfake/exp256/runs/tau_id_070/out/main/V070_I050/img00000002.png
+TI_V070_I035,/data2/deepfake/exp256/runs/tau_id_070/out/main/V070_I035/img00000002.png
+TI_V070_I020,/data2/deepfake/exp256/runs/tau_id_070/out/main/V070_I020/img00000002.png
+TI_V070_I000,/data2/deepfake/exp256/runs/tau_id_070/out/main/V070_I000/img00000002.png
+TI_V070_Im020,/data2/deepfake/exp256/runs/tau_id_070/out/main/V070_Im020/img00000002.png

@@ -1,0 +1,28 @@
+% 생성: tools/make_swapdist_table.py ← results/matrix256_metrics.json
+\begin{table*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l|cc|cc|cc|cc|cc|cc|cc|cc|cc|cc|cc}
+\toprule
+ & \multicolumn{6}{c|}{GAN} & \multicolumn{6}{c|}{Diffusion} & \multicolumn{8}{c|}{DiT} & \multicolumn{2}{c}{} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}\cmidrule(lr){14-21}
+\textbf{Model} & \multicolumn{2}{c|}{SimSwap} & \multicolumn{2}{c|}{BlendSwap} & \multicolumn{2}{c|}{UniFace} & \multicolumn{2}{c|}{InstantID} & \multicolumn{2}{c|}{DiffSwap} & \multicolumn{2}{c|}{DiffFace} & \multicolumn{2}{c|}{Qwen 2509} & \multicolumn{2}{c|}{Qwen 2511} & \multicolumn{2}{c|}{Klein 4B} & \multicolumn{2}{c|}{Klein 9B} & \multicolumn{2}{c}{Average} \\
+\midrule
+\textbf{Dataset} & \multicolumn{22}{c}{CelebA-HQ (256$\times$256, 200 pairs)} \\
+\midrule
+\textbf{Method} & PSNR$\downarrow$ & SSIM$\downarrow$ & PSNR$\downarrow$ & SSIM$\downarrow$ & PSNR$\downarrow$ & SSIM$\downarrow$ & PSNR$\downarrow$ & SSIM$\downarrow$ & PSNR$\downarrow$ & SSIM$\downarrow$ & PSNR$\downarrow$ & SSIM$\downarrow$ & PSNR$\downarrow$ & SSIM$\downarrow$ & PSNR$\downarrow$ & SSIM$\downarrow$ & PSNR$\downarrow$ & SSIM$\downarrow$ & PSNR$\downarrow$ & SSIM$\downarrow$ & PSNR$\downarrow$ & SSIM$\downarrow$ \\
+\midrule
+Initiative & 42.20 & 0.993 & 45.98 & 0.998 & 44.19 & 0.994 & 44.45 & 0.995 & 45.57 & 0.996 & 34.46 & 0.978 & \underline{23.24} & \textbf{0.863} & \underline{24.68} & \underline{0.896} & 26.52 & 0.916 & \textbf{23.43} & \textbf{0.839} & 35.47 & 0.947 \\
+Anti-Forgery & 32.08 & 0.953 & 55.41 & 0.999 & 56.38 & 0.999 & 54.47 & 0.999 & 47.40 & 0.997 & 32.31 & 0.967 & 27.40 & 0.925 & 28.17 & 0.937 & 38.85 & 0.988 & 37.67 & 0.983 & 41.01 & 0.975 \\
+CMUA & 42.43 & 0.993 & 45.34 & 0.998 & 45.56 & 0.996 & 45.53 & 0.996 & 45.64 & 0.996 & 34.30 & 0.977 & \textbf{23.23} & \textbf{0.863} & \textbf{24.21} & \textbf{0.891} & 26.99 & 0.922 & 25.63 & 0.882 & 35.89 & 0.951 \\
+DF-RAP & \textbf{23.17} & \textbf{0.828} & 47.03 & 0.998 & 46.92 & 0.997 & 47.16 & 0.997 & 46.24 & 0.997 & \underline{28.06} & 0.930 & 24.09 & \underline{0.877} & 25.44 & 0.906 & 29.13 & 0.943 & 28.10 & 0.918 & 34.53 & \textbf{0.939} \\
+FaceShield ($\epsilon$=8) & 28.79 & 0.898 & 39.51 & 0.991 & 35.28 & 0.967 & 38.89 & 0.987 & 41.46 & 0.994 & 28.21 & \underline{0.929} & 27.24 & 0.925 & 27.40 & 0.932 & 28.64 & 0.941 & 27.91 & 0.917 & 32.33 & 0.948 \\
+FaceShield ($\epsilon$=12) & \underline{28.32} & \underline{0.890} & 38.82 & 0.990 & \textbf{34.53} & \textbf{0.962} & 38.32 & \underline{0.985} & 40.76 & 0.993 & \textbf{27.97} & \textbf{0.926} & 27.21 & 0.924 & 27.31 & 0.929 & 28.44 & 0.940 & 27.68 & 0.916 & 31.94 & 0.946 \\
+\midrule
+\textbf{Ours CW-8} & 35.06 & 0.968 & \underline{34.42} & \underline{0.976} & 34.74 & \underline{0.963} & \textbf{34.04} & \textbf{0.965} & \underline{38.20} & \underline{0.989} & 31.73 & 0.963 & 25.50 & 0.896 & 26.25 & 0.916 & \textbf{25.86} & \textbf{0.907} & \underline{24.58} & \underline{0.860} & \textbf{31.04} & \underline{0.940} \\
+\textbf{Ours CW-12} & 34.77 & 0.966 & \textbf{34.21} & \textbf{0.974} & \underline{34.66} & \textbf{0.962} & \underline{34.05} & \textbf{0.965} & \textbf{38.08} & \textbf{0.988} & 31.61 & 0.961 & 25.81 & 0.903 & 26.53 & 0.921 & \underline{26.42} & \underline{0.915} & 25.18 & 0.870 & \underline{31.13} & 0.943 \\
+\bottomrule
+\end{tabular}}
+\caption{Disruption of the swap output: clean swap vs.\ swap from the protected source (lower PSNR/SSIM = stronger disruption). Bold: best, underline: second best in each column.}
+\label{tab:swapdist}
+\end{table*}

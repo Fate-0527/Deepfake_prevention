@@ -1,0 +1,34 @@
+{
+ "name": "tau_deep_256",
+ "purpose": "1순위 목표는 보호본 합성이 원본 합성과 육안으로 달라 보이는 것. 현행 τ0.65/0.65 는 Klein 에서는 달성(20장 중 여러 장이 다른 사람)하지만 Qwen 에서는 20장 전부 구별 불가. 1024 쪽은 L∞109 까지 밀어도 두 모델 다 안 깨져 기각됐다. 아껴둔 화질 예산(256 에서 PSNR 45.9 · L∞ 18)을 더 써서 Qwen 을 깨는 것이 목표.",
+ "question": "256 에서 τ 를 얼마나 깊게 내려야 Qwen 보호합성이 육안으로 달라지는가, 그 지점의 보호본 화질은 쓸 만한가, τ_vae 와 τ_id 중 어느 축이 Qwen 을 움직이는가.",
+ "script": "/data2/deepfake/DeepFake_Prevention/Prevention/attack_cw_unbounded.py",
+ "python": "/home/deepfake/miniforge3/envs/instantid/bin/python",
+ "src_dir": "/data2/deepfake/exp256/src256/celeba",
+ "out_root": "/data2/deepfake/exp256/runs/tau_deep_256/out",
+ "ids_file": "/data2/deepfake/exp256/runs/tau_deep_256/ids_main.txt",
+ "gpus": [0, 1],
+ "need_mib": 6000,
+ "pairs_csv": null,
+ "pairs_canon": "/data2/deepfake/exp256/csv/clean_celeba.csv",
+ "final_eval": false,
+ "common": {
+  "eps": 8.0, "eot_k": 4, "eot_min": 0.25, "steps": 800, "bsearch": 10,
+  "c_init": 1000, "lr": 0.003, "seed": 7730, "es_patience": 8, "es_tol": 0.005,
+  "log_steps": 0, "r50_only": true, "w_vae": 1.0, "w_id": 1.0
+ },
+ "cells": [
+  {"tag":"A_V50",    "tau_vae":0.50, "tau_id":0.65,
+   "intent":{"why":"τ_vae 단독 1단. 현행에서 한 칸 내린다"}},
+  {"tag":"B_V35",    "tau_vae":0.35, "tau_id":0.65,
+   "intent":{"why":"τ_vae 단독 2단"}},
+  {"tag":"C_V20",    "tau_vae":0.20, "tau_id":0.65,
+   "intent":{"why":"τ_vae 단독 최심. 1024 의 V020 과 같은 깊이라 해상도 효과를 직접 대조할 수 있다"}},
+  {"tag":"D_I35",    "tau_vae":0.65, "tau_id":0.35,
+   "intent":{"why":"τ_id 단독. tau_id_deep 은 τ_vae 0.70 이라 현행 0.65 기준의 τ_id 단독 칸이 없다"}},
+  {"tag":"E_V35I35", "tau_vae":0.35, "tau_id":0.35,
+   "intent":{"why":"두 축 동시. 단독 칸들과 비교해 상호작용이 있는지 본다"}},
+  {"tag":"F_V20I20", "tau_vae":0.20, "tau_id":0.20,
+   "intent":{"why":"최심. 여기서도 Qwen 이 안 깨지면 τ 로는 Qwen 을 못 깬다는 결론이고 다른 수를 찾아야 한다"}}
+ ]
+}

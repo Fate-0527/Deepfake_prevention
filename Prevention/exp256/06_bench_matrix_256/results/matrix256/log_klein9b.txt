@@ -1,0 +1,26 @@
+2026-11-12 14:26:10.565856: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:485] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-11-12 14:26:10.585139: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:8454] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-11-12 14:26:10.591425: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1452] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-11-12 14:26:16.584491: E external/local_xla/xla/stream_executor/cuda/cuda_driver.cc:266] failed call to cuInit: CUDA_ERROR_NO_DEVICE: no CUDA-capable device is detected
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+model ignore: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/1k3d68.onnx landmark_3d_68
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+model ignore: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/2d106det.onnx landmark_2d_106
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+model ignore: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/genderage.onnx genderage
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/glintr100.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/scrfd_10g_bnkps.onnx detection [1, 3, '?', '?'] 127.5 128.0
+set det-size: (320, 320)
+[   634s] klein9b/clean  누적 FR 582s · IR-SE50 53s · 화소 0s
+[  1084s] klein9b/dfrap  누적 FR 864s · IR-SE50 103s · 화소 117s
+[  1537s] klein9b/fs8  누적 FR 1147s · IR-SE50 154s · 화소 236s
+[  1981s] klein9b/fs12  누적 FR 1423s · IR-SE50 204s · 화소 355s
+[  2436s] klein9b/init  누적 FR 1707s · IR-SE50 255s · 화소 473s
+[  2881s] klein9b/anti  누적 FR 1984s · IR-SE50 305s · 화소 592s
+[  3353s] klein9b/cmua  누적 FR 2279s · IR-SE50 361s · 화소 713s
+[  3792s] klein9b/o200e8  누적 FR 2548s · IR-SE50 412s · 화소 832s
+[  4237s] klein9b/o800e8  누적 FR 2825s · IR-SE50 461s · 화소 950s
+[  4685s] klein9b/o800e12  누적 FR 3106s · IR-SE50 511s · 화소 1067s
+완료 4685s -> /data2/deepfake/exp256/results/matrix256/klein9b.csv

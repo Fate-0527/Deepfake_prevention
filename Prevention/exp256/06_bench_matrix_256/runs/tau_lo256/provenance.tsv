@@ -1,0 +1,5 @@
+time	dst	src	note
+11-11 17:42	out/pilot/V065_I065/img00000025.png	/data2/deepfake/exp256/runs/eot_ablate/out/main/B_k4m25/img00000025.png	cp -p; B_k4m25 eot_k4 eot_min0.25 bsearch10 seed7730@k10(실효17730) tau.65/.65
+11-11 17:42	out/pilot/V065_I065/img00000025.json	/data2/deepfake/exp256/runs/eot_ablate/out/main/B_k4m25/img00000025.json	cp -p; B_k4m25 eot_k4 eot_min0.25 bsearch10 seed7730@k10(실효17730) tau.65/.65
+11-11 17:42	out/main/V065_I065/img00000025.png	/data2/deepfake/exp256/runs/eot_ablate/out/main/B_k4m25/img00000025.png	cp -p; B_k4m25 eot_k4 eot_min0.25 bsearch10 seed7730@k10(실효17730) tau.65/.65
+11-11 17:42	out/main/V065_I065/img00000025.json	/data2/deepfake/exp256/runs/eot_ablate/out/main/B_k4m25/img00000025.json	cp -p; B_k4m25 eot_k4 eot_min0.25 bsearch10 seed7730@k10(실효17730) tau.65/.65

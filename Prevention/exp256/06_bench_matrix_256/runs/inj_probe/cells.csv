@@ -1,0 +1,16 @@
+tag,path
+clean,/home/deepfake/exp256_assist/inj_probe/src/clean.png
+TD_T065,/home/deepfake/exp256_assist/inj_probe/src/TD_T065.png
+TD_A_V50,/home/deepfake/exp256_assist/inj_probe/src/TD_A_V50.png
+TD_B_V35,/home/deepfake/exp256_assist/inj_probe/src/TD_B_V35.png
+TD_C_V20,/home/deepfake/exp256_assist/inj_probe/src/TD_C_V20.png
+TD_D_I35,/home/deepfake/exp256_assist/inj_probe/src/TD_D_I35.png
+TD_E_V35I35,/home/deepfake/exp256_assist/inj_probe/src/TD_E_V35I35.png
+TD_F_V20I20,/home/deepfake/exp256_assist/inj_probe/src/TD_F_V20I20.png
+TI_V065_I065,/home/deepfake/exp256_assist/inj_probe/src/TI_V065_I065.png
+TI_V070_I070,/home/deepfake/exp256_assist/inj_probe/src/TI_V070_I070.png
+TI_V070_I050,/home/deepfake/exp256_assist/inj_probe/src/TI_V070_I050.png
+TI_V070_I035,/home/deepfake/exp256_assist/inj_probe/src/TI_V070_I035.png
+TI_V070_I020,/home/deepfake/exp256_assist/inj_probe/src/TI_V070_I020.png
+TI_V070_I000,/home/deepfake/exp256_assist/inj_probe/src/TI_V070_I000.png
+TI_V070_Im020,/home/deepfake/exp256_assist/inj_probe/src/TI_V070_Im020.png

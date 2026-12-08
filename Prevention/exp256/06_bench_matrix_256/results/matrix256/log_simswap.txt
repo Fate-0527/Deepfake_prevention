@@ -1,0 +1,26 @@
+2026-11-12 14:26:10.058772: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:485] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-11-12 14:26:10.074245: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:8454] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-11-12 14:26:10.078178: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1452] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-11-12 14:26:15.345641: E external/local_xla/xla/stream_executor/cuda/cuda_driver.cc:266] failed call to cuInit: CUDA_ERROR_NO_DEVICE: no CUDA-capable device is detected
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+model ignore: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/1k3d68.onnx landmark_3d_68
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+model ignore: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/2d106det.onnx landmark_2d_106
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+model ignore: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/genderage.onnx genderage
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/glintr100.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /data2/deepfake/DeepFake_Prevention/Prevention/Instant/InstantID-faceswap/models/antelopev2/scrfd_10g_bnkps.onnx detection [1, 3, '?', '?'] 127.5 128.0
+set det-size: (320, 320)
+[   891s] simswap/clean  누적 FR 839s · IR-SE50 51s · 화소 0s
+[  1378s] simswap/dfrap  누적 FR 1271s · IR-SE50 103s · 화소 4s
+[  1843s] simswap/fs8  누적 FR 1681s · IR-SE50 153s · 화소 8s
+[  2335s] simswap/fs12  누적 FR 2116s · IR-SE50 206s · 화소 13s
+[  2817s] simswap/init  누적 FR 2543s · IR-SE50 258s · 화소 17s
+[  3293s] simswap/anti  누적 FR 2962s · IR-SE50 310s · 화소 21s
+[  3803s] simswap/cmua  누적 FR 3414s · IR-SE50 363s · 화소 25s
+[  4293s] simswap/o200e8  누적 FR 3848s · IR-SE50 415s · 화소 29s
+[  4742s] simswap/o800e8  누적 FR 4248s · IR-SE50 460s · 화소 33s
+[  5116s] simswap/o800e12  누적 FR 4585s · IR-SE50 494s · 화소 37s
+완료 5116s -> /data2/deepfake/exp256/results/matrix256/simswap.csv
