@@ -1,0 +1,168 @@
+diff --git a/configs/common_config.py b/configs/common_config.py
+index 7e30a2d..1a25e07 100644
+--- a/configs/common_config.py
++++ b/configs/common_config.py
+@@ -1,11 +1,12 @@
++import os
+ import torch
+ 
+ # [ pSp | simswap | styleclip | all]
+-architecture_type = 'pSp'
++architecture_type = 'simswap'
+ # [ffhq_encode | ffhq_stylemix | ffhq_fs | ffhq_all]
+-dataset_type = 'ffhq_encode'
++dataset_type = 'ffhq_fs'
+ 
+-n_epochs = 1000
++n_epochs = int(os.environ.get('TAFIM_EPOCHS', 1000))
+ max_steps = 10000
+ 
+ gpu_ids = [0]
+@@ -19,7 +20,7 @@ label_nc = 0
+ # of output image channels: 3 for RGB and 1 for grayscale
+ output_nc = 3
+ 
+-val_imgs = 1000
+-test_imgs = 1000
++val_imgs = 250
++test_imgs = 250
+ 
+ resize_size = 256
+diff --git a/configs/paths_config.py b/configs/paths_config.py
+index 781c523..e2c7955 100644
+--- a/configs/paths_config.py
++++ b/configs/paths_config.py
+@@ -25,10 +25,10 @@ dataset_paths = {
+     'self_recon_test': '',
+     'style_mix_src': '',
+     'style_mix_tgt': '',
+-    'fs_train_src': '',
+-    'fs_train_tgt': '',
+-    'fs_val_src': '',
+-    'fs_val_tgt': '',
+-    'fs_test_src': '',
+-    'fs_test_tgt': '',
++    'fs_train_src': '/data2/deepfake/DeepFake_Prevention/Prevention/TAFIM/data/celebahq256/fs_train_src',
++    'fs_train_tgt': '/data2/deepfake/DeepFake_Prevention/Prevention/TAFIM/data/celebahq256/fs_train_tgt',
++    'fs_val_src': '/data2/deepfake/DeepFake_Prevention/Prevention/TAFIM/data/celebahq256/fs_val_src',
++    'fs_val_tgt': '/data2/deepfake/DeepFake_Prevention/Prevention/TAFIM/data/celebahq256/fs_val_tgt',
++    'fs_test_src': '/data2/deepfake/DeepFake_Prevention/Prevention/TAFIM/data/celebahq256/fs_test_src',
++    'fs_test_tgt': '/data2/deepfake/DeepFake_Prevention/Prevention/TAFIM/data/celebahq256/fs_test_tgt',
+ }
+\ No newline at end of file
+diff --git a/model_archs/simswap/fs_model.py b/model_archs/simswap/fs_model.py
+index 1e78165..23a74c5 100644
+--- a/model_archs/simswap/fs_model.py
++++ b/model_archs/simswap/fs_model.py
+@@ -1,5 +1,9 @@
++import os
+ import torch
+ from collections import OrderedDict
++
++# 'att' = 논문 원본(속성/캔버스 이미지 보호), 'id' = 신원 소스 보호(DF-RAP/FaceShield/ours 정합)
++PROTECT_ROLE = os.environ.get('TAFIM_PROTECT', 'att')
+ import torch.nn.functional as F
+ from configs.paths_config import simswap_ckpt, simswap_arcface_ckpt
+ from .fs_networks import Generator_Adain_Upsample
+@@ -32,19 +36,33 @@ class fsModel(torch.nn.Module):
+         # create latent id
+         img_id_downsample = F.interpolate(img_id, scale_factor=0.5)
+         latent_id = self.netArc(img_id_downsample)
+-        latent_id = latent_id.detach()
++        # PROTECT_ROLE='id'일 때는 신원 경로로 그래디언트가 흘러야 하므로 detach 금지
++        if PROTECT_ROLE != 'id':
++            latent_id = latent_id.detach()
+         latent_id = latent_id / torch.linalg.norm(latent_id, axis=1, keepdims=True)
+         img_fake = self.netG.forward(img_att, latent_id)
+         return img_fake
+ 
++    def protected_base(self):
++        """섭동을 입힐 이미지. att=real_A1(속성), id=real_A2(신원 소스)"""
++        return self.real_A2 if PROTECT_ROLE == 'id' else self.real_A1
++
++    def _swap_with(self, pert):
++        base = self.protected_base()
++        adv = torch.clamp(base + pert, 0, 1)
++        if PROTECT_ROLE == 'id':
++            return self.swap_face(self.real_A1, adv)
++        return self.swap_face(adv, self.real_A2)
++
+     def closure(self, model_adv_noise, global_adv_noise):
+-        self.y_hat_model = self.swap_face(torch.clamp(self.real_A1 + model_adv_noise, 0, 1), self.real_A2)
++        base = self.protected_base()
++        self.y_hat_model = self._swap_with(model_adv_noise)
+         self.loss_recon_model = self.criterion(self.y_hat_model, self.y)
+-        self.loss_perturb_model = self.criterion(torch.clamp(self.real_A1 + model_adv_noise, 0, 1), self.real_A1)
++        self.loss_perturb_model = self.criterion(torch.clamp(base + model_adv_noise, 0, 1), base)
+ 
+-        self.y_hat_global = self.swap_face(torch.clamp(self.real_A1 + global_adv_noise, 0, 1), self.real_A2)
++        self.y_hat_global = self._swap_with(global_adv_noise)
+         self.loss_recon_global = self.criterion(self.y_hat_global, self.y)
+-        self.loss_perturb_global = self.criterion(torch.clamp(self.real_A1 + global_adv_noise, 0, 1), self.real_A1)
++        self.loss_perturb_global = self.criterion(torch.clamp(base + global_adv_noise, 0, 1), base)
+ 
+         self.loss_recon = self.loss_recon_model + self.loss_recon_global
+         self.loss_perturb = self.loss_perturb_model + self.loss_perturb_global
+diff --git a/trainer_scripts/train_protection_model_simswap.py b/trainer_scripts/train_protection_model_simswap.py
+index 4e7ccd4..d6c8ef4 100644
+--- a/trainer_scripts/train_protection_model_simswap.py
++++ b/trainer_scripts/train_protection_model_simswap.py
+@@ -15,6 +15,7 @@ from model_archs.protection_net.networks import define_G as GenPix2Pix
+ from configs.attack_config import no_dropout, init_type, init_gain, ngf, net_noise, norm
+ from configs.common_config import device, val_imgs, n_epochs, dataset_type, architecture_type, resize_size
+ from utils.common_utis import init_adversarial_noise
++from model_archs.simswap.fs_model import PROTECT_ROLE
+ from utils.image_utils import create_target_img
+ from configs.transforms_config import img_transform_simswap
+ 
+@@ -83,15 +84,15 @@ if __name__ == '__main__':
+ 
+             # Perform update and generate adversarial noise
+             model_optim.zero_grad()
+-            adv_input = torch.cat((simswap_net.real_A1, global_adv_noise.unsqueeze(0)), 1)
++            adv_input = torch.cat((simswap_net.protected_base(), global_adv_noise.unsqueeze(0)), 1)
+             adv_noise = protection_model(adv_input)
+             simswap_net.closure(model_adv_noise=adv_noise, global_adv_noise=global_adv_noise)
+             simswap_net.loss_full.backward()
+             model_optim.step()
+-            simswap_net.adv_A1 = torch.clamp(simswap_net.real_A1 + adv_noise, 0, 1)  # For Visualization # For Visualization
++            simswap_net.adv_A1 = torch.clamp(simswap_net.protected_base() + adv_noise, 0, 1)  # For Visualization # For Visualization
+ 
+             #  Redo Forward pass on adversarial image through the model
+-            simswap_net.fake_B = simswap_net.swap_face(simswap_net.adv_A1, simswap_net.real_A2)
++            simswap_net.fake_B = simswap_net._swap_with(adv_noise)
+ 
+             visuals = simswap_net.get_current_visuals()  # get image results
+             train_losses = simswap_net.get_current_losses()
+@@ -117,12 +118,12 @@ if __name__ == '__main__':
+                 # Get the old output
+                 old_out = simswap_net.swap_face(simswap_net.real_A1, simswap_net.real_A2)
+ 
+-                adv_input = torch.cat((simswap_net.real_A1, global_adv_noise.unsqueeze(0)), 1)
++                adv_input = torch.cat((simswap_net.protected_base(), global_adv_noise.unsqueeze(0)), 1)
+                 adv_noise = protection_model(adv_input)
+-                simswap_net.adv_A1 = torch.clamp(simswap_net.real_A1 + adv_noise, 0, 1)  # For Visualization
++                simswap_net.adv_A1 = torch.clamp(simswap_net.protected_base() + adv_noise, 0, 1)  # For Visualization
+ 
+                 #  Redo Forward pass on adversarial image through the model
+-                simswap_net.fake_B = simswap_net.swap_face(simswap_net.adv_A1, simswap_net.real_A2)
++                simswap_net.fake_B = simswap_net._swap_with(adv_noise)
+ 
+                 simswap_net.closure(model_adv_noise=adv_noise, global_adv_noise=global_adv_noise)
+                 visuals = simswap_net.get_current_visuals()  # get image results
+@@ -140,13 +141,13 @@ if __name__ == '__main__':
+ 
+         # If the new loss is better than old loss, update the adversarial noise
+         if val_current_loss['full'] < best_loss:
+-            save_filename_model = 'simswap_protection_%s_%sperturb.pth' % (net_noise, perturb_wt)
++            save_filename_model = 'simswap_protection_%s_%sperturb_%s.pth' % (net_noise, perturb_wt, PROTECT_ROLE)
+             save_path = os.path.join(model_ckpt_pth, save_filename_model)
+             print('Updating the noise model')
+             torch.save({"protection_net": protection_model.state_dict(), "global_noise": adv_noise.detach(), "perturb_wt": perturb_wt}, save_path)
+             best_loss = val_current_loss['full']
+ 
+         print('Epoch {} / {} \t Train Loss: {:.3f} \t Val Acc: {:.3f}'.format(epoch, n_epochs, train_current_loss['full'], val_current_loss['full']))
+-        save_filename_model = 'simswap_protection_%s_%sperturb_latest.pth' % (net_noise, perturb_wt)
++        save_filename_model = 'simswap_protection_%s_%sperturb_%s_latest.pth' % (net_noise, perturb_wt, PROTECT_ROLE)
+         save_path = os.path.join(model_ckpt_pth, save_filename_model)
+         torch.save({"protection_net": protection_model.state_dict(), "global_noise": adv_noise.detach(), "perturb_wt": perturb_wt}, save_path)

@@ -1,0 +1,19 @@
+{
+ "src": "img00000117",
+ "tau_vae": 0.1,
+ "tau_arc": -0.5,
+ "s_vae": null,
+ "s_arc": null,
+ "s_net": null,
+ "s_irse": null,
+ "s_fnet": null,
+ "s_r50": null,
+ "s_g360": null,
+ "s_irse2": null,
+ "id_mode": "irse2_g360",
+ "merge": "max",
+ "L2": 0.0,
+ "Linf": 0.0,
+ "success": false,
+ "secs": 382
+}

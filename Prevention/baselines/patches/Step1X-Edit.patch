@@ -1,0 +1,107 @@
+diff --git a/inference.py b/inference.py
+index 39811ac..a713c7b 100644
+--- a/inference.py
++++ b/inference.py
+@@ -75,7 +75,7 @@ def load_models(
+     dit_path=None,
+     ae_path=None,
+     qwen2vl_model_path=None,
+-    mode="flash",
++    mode="torch",
+     device="cuda",
+     max_length=256,
+     dtype=torch.bfloat16,
+@@ -152,7 +152,7 @@ class ImageGenerator:
+         quantized=False,
+         offload=False,
+         lora=None,
+-        mode="flash",
++        mode="torch",
+         version='v1.0'
+     ) -> None:
+         self.version = version
+@@ -635,7 +635,7 @@ def main():
+ 
+     image_and_prompts = json.load(open(args.json_path, 'r'))
+ 
+-    mode = "flash" if args.ring_degree * args.ulysses_degree * args.cfg_degree == 1 else "xdit"
++    mode = "torch" if args.ring_degree * args.ulysses_degree * args.cfg_degree == 1 else "xdit"
+ 
+     if args.version == 'v1.0':
+         ckpt_name = 'step1x-edit-i1258.safetensors'
+diff --git a/modules/attention.py b/modules/attention.py
+index cbe75b8..9923d21 100644
+--- a/modules/attention.py
++++ b/modules/attention.py
+@@ -47,7 +47,7 @@ def attention(
+     q,
+     k,
+     v,
+-    mode="flash",
++    mode="torch",
+     drop_rate=0,
+     attn_mask=None,
+     causal=False,
+diff --git a/modules/conditioner.py b/modules/conditioner.py
+index cd1db96..2d0bdfc 100644
+--- a/modules/conditioner.py
++++ b/modules/conditioner.py
+@@ -89,8 +89,8 @@ User Prompt:'''
+ 
+     def forward(self, caption, ref_images):
+         text_list=caption
+-        embs = torch.zeros(len(text_list),self.max_length, self.model.config.hidden_size, dtype=torch.bfloat16, device=torch.cuda.current_device())
+-        hidden_states = torch.zeros(len(text_list),self.max_length, self.model.config.hidden_size, dtype=torch.bfloat16, device=torch.cuda.current_device())
++        embs = torch.zeros(len(text_list),self.max_length, self.model.config.text_config.hidden_size, dtype=torch.bfloat16, device=torch.cuda.current_device())
++        hidden_states = torch.zeros(len(text_list),self.max_length, self.model.config.text_config.hidden_size, dtype=torch.bfloat16, device=torch.cuda.current_device())
+         masks = torch.zeros(len(text_list),self.max_length, dtype=torch.long, device=torch.cuda.current_device())
+         input_ids_list = []
+         attention_mask_list = []
+@@ -230,14 +230,14 @@ class Qwen25VL_7b_Embedder_backup(torch.nn.Module):
+         embs = torch.zeros(
+             len(text_list),
+             self.max_length,
+-            self.model.config.hidden_size,
++            self.model.config.text_config.hidden_size,
+             dtype=torch.bfloat16,
+             device=torch.cuda.current_device(),
+         )
+         hidden_states = torch.zeros(
+             len(text_list),
+             self.max_length,
+-            self.model.config.hidden_size,
++            self.model.config.text_config.hidden_size,
+             dtype=torch.bfloat16,
+             device=torch.cuda.current_device(),
+         )
+diff --git a/modules/layers.py b/modules/layers.py
+index 2bc22e6..3dda15d 100644
+--- a/modules/layers.py
++++ b/modules/layers.py
+@@ -80,7 +80,7 @@ def attention(
+     q,
+     k,
+     v,
+-    mode="flash",
++    mode="torch",
+     drop_rate=0,
+     attn_mask=None,
+     causal=False,
+@@ -524,7 +524,7 @@ class Modulation(nn.Module):
+ 
+ class DoubleStreamBlock(nn.Module):
+     def __init__(
+-        self, hidden_size: int, num_heads: int, mlp_ratio: float, qkv_bias: bool = False, mode: str = "flash"
++        self, hidden_size: int, num_heads: int, mlp_ratio: float, qkv_bias: bool = False, mode: str = "torch"
+     ):
+         super().__init__()
+ 
+@@ -651,7 +651,7 @@ class SingleStreamBlock(nn.Module):
+         num_heads: int,
+         mlp_ratio: float = 4.0,
+         qk_scale: float | None = None,
+-        mode: str = "flash"
++        mode: str = "torch"
+     ):
+         super().__init__()
+         self.hidden_dim = hidden_size

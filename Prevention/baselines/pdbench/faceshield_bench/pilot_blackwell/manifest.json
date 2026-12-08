@@ -1,0 +1,13 @@
+{
+  "pair": "index 000",
+  "datasets": {
+    "celebahq": {
+      "source": "img00027670.jpeg",
+      "target": "img00009877.jpeg"
+    },
+    "vggface2hq": {
+      "source": "0002_01.jpg",
+      "target": "0003_01.jpg"
+    }
+  }
+}

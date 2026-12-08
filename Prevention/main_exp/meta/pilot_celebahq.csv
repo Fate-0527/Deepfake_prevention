@@ -1,0 +1,4 @@
+pair_id,source,target
+p000,/data2/FaceDataset/CelebA_HQ/1024/img00013904.jpeg,/data2/FaceDataset/CelebA_HQ/1024/img00003658.jpeg
+p001,/data2/FaceDataset/CelebA_HQ/1024/img00004743.jpeg,/data2/FaceDataset/CelebA_HQ/1024/img00028606.jpeg
+p002,/data2/FaceDataset/CelebA_HQ/1024/img00020861.jpeg,/data2/FaceDataset/CelebA_HQ/1024/img00008309.jpeg

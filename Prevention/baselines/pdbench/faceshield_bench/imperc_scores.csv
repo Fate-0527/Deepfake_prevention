@@ -1,0 +1,15 @@
+dataset,method,MSE,PSNR,SSIM
+celebahq,faceshield,10.57,37.89,0.9613
+celebahq,anti,2.87,43.55,0.9835
+celebahq,disrupting,27.61,33.72,0.8954
+celebahq,cmua,36.21,32.54,0.8033
+celebahq,initiative,25.36,34.09,0.8688
+celebahq,ours_t010,25.39,34.08,0.8385
+celebahq,ours_t025,17.66,35.66,0.8749
+vggface2hq,faceshield,14.63,36.48,0.9541
+vggface2hq,anti,10.86,37.77,0.9621
+vggface2hq,disrupting,33.2,32.92,0.8984
+vggface2hq,cmua,40.74,32.03,0.7972
+vggface2hq,initiative,32.0,33.08,0.8736
+vggface2hq,ours_t010,212.74,24.85,0.5856
+vggface2hq,ours_t025,42.98,31.8,0.7998

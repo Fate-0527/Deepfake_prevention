@@ -1,0 +1,51 @@
+diff --git a/SimSwap/models/fs_model.py b/SimSwap/models/fs_model.py
+index a4d59df..95ac877 100644
+--- a/SimSwap/models/fs_model.py
++++ b/SimSwap/models/fs_model.py
+@@ -59,11 +59,10 @@ class fsModel(BaseModel):
+         self.netG = Generator_Adain_Upsample(input_nc=3, output_nc=3, latent_size=512, n_blocks=9, deep=False)
+         self.netG.to(device)
+ 
+-
+         # Id network
+         netArc_checkpoint = opt.Arc_path
+-        netArc_checkpoint = torch.load(netArc_checkpoint)
+-        self.netArc = netArc_checkpoint['model'].module
++        netArc_checkpoint = torch.load(netArc_checkpoint, map_location=torch.device("cpu"))
++        self.netArc = netArc_checkpoint
+         self.netArc = self.netArc.to(device)
+         self.netArc.eval()
+ 
+@@ -156,6 +155,7 @@ class fsModel(BaseModel):
+         img_att_downsample = self.downsample(img_att)
+ 
+ 
++
+         # D_Fake
+         fea1_fake = self.netD1.forward(img_fake.detach())
+         fea2_fake = self.netD2.forward(img_fake_downsample.detach())
+diff --git a/SimSwap/models/models.py b/SimSwap/models/models.py
+index 61607a9..bf9e84e 100644
+--- a/SimSwap/models/models.py
++++ b/SimSwap/models/models.py
+@@ -5,15 +5,12 @@ from torch import nn
+ from torch.nn import Parameter
+ from .config import device, num_classes
+ 
++
+ def create_model(opt):
+-    if opt.model == 'pix2pixHD':
+-        #from .pix2pixHD_model import Pix2PixHDModel, InferenceModel
+-        from .fs_model import fsModel
+-        model = fsModel()
+-    else:
+-        from .ui_model import UIModel
+-        model = UIModel()
+-    
++    #from .pix2pixHD_model import Pix2PixHDModel, InferenceModel
++    from .fs_model import fsModel
++    model = fsModel()
++
+     model.initialize(opt)
+     if opt.verbose:
+         print("model [%s] was created" % (model.name()))

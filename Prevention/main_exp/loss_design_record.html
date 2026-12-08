@@ -1,0 +1,246 @@
+<title>ID 인코더와 λ 비율</title>
+<style>
+:root {
+  --ground:#F8F8FA; --surface:#FFFFFF; --line:#DEDFE6; --line2:#EBECF1;
+  --ink:#15161B; --ink2:#474956; --muted:#767887;
+  --accent:#3C4FA8; --accent-soft:#E7EAF7;
+  --good:#1B7A4E; --good-soft:#E3F3EA;
+  --bad:#A33A3A; --bad-soft:#F7E7E7;
+  --warn:#8E5C16; --warn-soft:#F6EDDD;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:#0F1014; --surface:#171920; --line:#2B2E39; --line2:#22242C;
+    --ink:#EAEBF1; --ink2:#B5B8C4; --muted:#8A8D9C;
+    --accent:#8FA0F0; --accent-soft:#1B2040;
+    --good:#4FD394; --good-soft:#12291F;
+    --bad:#EE8585; --bad-soft:#2E1A1A;
+    --warn:#E0A54A; --warn-soft:#2B2415;
+  }
+}
+:root[data-theme="dark"] {
+  --ground:#0F1014; --surface:#171920; --line:#2B2E39; --line2:#22242C;
+  --ink:#EAEBF1; --ink2:#B5B8C4; --muted:#8A8D9C;
+  --accent:#8FA0F0; --accent-soft:#1B2040;
+  --good:#4FD394; --good-soft:#12291F;
+  --bad:#EE8585; --bad-soft:#2E1A1A;
+  --warn:#E0A54A; --warn-soft:#2B2415;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--sans);line-height:1.62;
+  margin:0;padding:0 20px 90px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto}
+header{padding:56px 0 32px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 14px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;letter-spacing:-.025em;font-weight:800;
+  margin:0 0 16px;text-wrap:balance}
+.lede{font-size:17px;color:var(--ink2);max-width:66ch;margin:0}
+.part{padding-top:56px}
+.parthead{display:flex;align-items:baseline;gap:14px;margin-bottom:4px}
+.partnum{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--accent);
+  padding:3px 9px;border:1px solid var(--accent);border-radius:3px;white-space:nowrap}
+h2{font-size:25px;letter-spacing:-.018em;font-weight:750;margin:0}
+.q{color:var(--muted);font-size:14.5px;margin:6px 0 30px;font-style:italic}
+h3{font-size:17px;font-weight:680;margin:34px 0 10px;letter-spacing:-.008em}
+p{max-width:68ch;color:var(--ink2);margin:0 0 14px}
+.verdict{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:4px;padding:18px 22px;margin:26px 0}
+.verdict .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);display:block;margin-bottom:9px}
+.verdict .val{font-family:var(--mono);font-size:15px;color:var(--ink);line-height:1.75;
+  overflow-x:auto;display:block;white-space:pre}
+.tw{overflow-x:auto;margin:16px 0 24px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+th,td{text-align:left;padding:9px 13px;border-bottom:1px solid var(--line2);vertical-align:top}
+thead th{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody th{font-weight:600;color:var(--ink);white-space:nowrap}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.dim{color:var(--muted)}
+.chip{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+  padding:2px 9px;border-radius:99px;font-weight:600;white-space:nowrap}
+.chip.yes{background:var(--good-soft);color:var(--good)}
+.chip.no{background:var(--bad-soft);color:var(--bad)}
+.chip.hold{background:var(--warn-soft);color:var(--warn)}
+code{font-family:var(--mono);font-size:.9em;background:var(--accent-soft);color:var(--accent);
+  padding:1px 5px;border-radius:3px}
+.note{border-left:2px solid var(--line);padding-left:18px;margin:22px 0}
+.note .tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);display:block;margin-bottom:6px}
+.note p{margin:0;font-size:14.5px}
+.lessons{display:grid;gap:0;margin-top:8px}
+.lesson{display:grid;grid-template-columns:26px 1fr;gap:16px;padding:16px 0;
+  border-bottom:1px solid var(--line2)}
+.lesson .k{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:2px}
+.lesson h4{margin:0 0 5px;font-size:15.5px;font-weight:650;color:var(--ink)}
+.lesson p{margin:0;font-size:14.5px}
+</style>
+
+<div class="wrap">
+<header>
+  <p class="eyebrow">손실함수 설계 · 결정 기록</p>
+  <h1>ID 인코더와 λ 비율</h1>
+  <p class="lede">두 질문을 어떻게 좁혀 나갔고, 무엇을 근거로 확정했는지 정리했습니다. 중간에 뒤집힌 결론과 그 이유도 함께 남깁니다 — 논문 방법론 서술에 그대로 쓸 수 있도록.</p>
+</header>
+
+<section class="part">
+  <div class="parthead"><span class="partnum">Q1</span><h2>ArcFace 임베딩과 백본</h2></div>
+  <p class="q">신원 항을 어떤 인코더로, 어떻게 구성할 것인가</p>
+
+  <h3>출발점의 실패</h3>
+  <p>처음엔 <code>glintr100</code> 하나였습니다. 공격은 성공했지만 — <code>s_arc = −0.229</code> — SimSwap 합성 결과에는 아무 영향이 없었습니다. SimSwap의 <code>netArc</code> 유사도는 0.486으로 그대로였습니다.</p>
+  <p>원인은 <strong>신원 공격이 인코더와 전처리 양쪽에 특정적</strong>이라는 데 있었습니다. 같은 가중치를 써도 전처리를 bilinear에서 nearest로 바꾸자 SimSwap 유사도가 0.486에서 −0.143으로 뒤집혔습니다. 임베딩 공간이 아니라 <em>파이프라인 전체</em>가 공격 대상입니다.</p>
+
+  <h3>전이를 만드는 것은 무엇인가</h3>
+  <p>세 가설을 세우고 순서대로 검정했습니다.</p>
+  <div class="tw"><table>
+    <thead><tr><th>가설</th><th>검정</th><th class="num">결과</th><th>판정</th></tr></thead>
+    <tbody>
+      <tr><th>τ를 더 깊이 밀면 전이된다</th><td>τ −0.10 → −0.50</td><td class="num">s_net 0.957 → 0.904</td><td><span class="chip no">기각</span></td></tr>
+      <tr><th>인코더 계열을 다양화하면 전이된다</th><td>IR-SE-101 추가 (N=19)</td><td class="num">ΔISM −0.066, t=−5.10</td><td><span class="chip yes">채택</span></td></tr>
+      <tr><th>인코더 수가 많을수록 좋다</th><td>w600k_r50 추가 (N=19)</td><td class="num">t = −1.19</td><td><span class="chip no">기각</span></td></tr>
+    </tbody>
+  </table></div>
+  <p>세 번째가 중요합니다. w600k_r50은 <strong>네 번째 인코더인데도</strong> 효과가 없었습니다. 기존 두 개와 같은 IR 계열이라 새 방향을 열지 못했기 때문입니다. 반면 FaceNet(InceptionResNetV1 / VGGFace2)은 구조와 학습데이터가 모두 이질적이었고, 유의한 개선을 만들었습니다.</p>
+
+  <h3>개선이 어디서 발생했는가</h3>
+  <p>이 분포가 메커니즘을 확정합니다. FaceNet은 타깃 6종 중 <strong>아무도 쓰지 않는</strong> 인코더입니다.</p>
+  <div class="tw"><table>
+    <thead><tr><th>타깃 모델</th><th>그 모델의 인코더</th><th>공격에 포함?</th><th class="num">ΔISM</th><th class="num">t</th></tr></thead>
+    <tbody>
+      <tr><th>UniFace</th><td class="dim">ONNX 그래프 내장</td><td>없음</td><td class="num">−0.109</td><td class="num">−7.61</td></tr>
+      <tr><th>DiffSwap</th><td class="dim">glint360k_r100</td><td>없음</td><td class="num">−0.032</td><td class="num">−1.67</td></tr>
+      <tr><th>BlendFace</th><td class="dim">BlendFace</td><td>없음</td><td class="num">−0.058</td><td class="num">−1.66</td></tr>
+      <tr><th>SimSwap</th><td class="dim">IR-SE-101</td><td><strong>포함</strong></td><td class="num">+0.021</td><td class="num">+1.99</td></tr>
+      <tr><th>DiffFace</th><td class="dim">Arcface.tar (IR-SE 계열)</td><td><strong>계열 포함</strong></td><td class="num">+0.016</td><td class="num">+1.01</td></tr>
+    </tbody>
+  </table></div>
+  <p>이미 자기 인코더가 공격에 들어있는 모델은 <strong>전혀 개선되지 않았고</strong>, 없는 모델만 개선됐습니다. 명제는 "인코더가 많을수록 좋다"가 아니라 <strong>"덮이지 않은 인코더 계열을 덮어야 뚫린다"</strong>입니다.</p>
+
+  <div class="note">
+    <span class="tag">교란 배제</span>
+    <p>3인코더가 2인코더보다 섭동을 30% 더 씁니다(L2 22.8 vs 17.5). 이득이 다양성이 아니라 섭동 크기 때문일 수 있어, 2인코더의 τ를 −0.62로 낮춰 예산을 맞춘 조건(L2 20.5)을 추가로 돌렸습니다. 그래도 3인코더가 유의하게 우세했습니다(통합 t=−2.76). 다양성 효과는 실재합니다.</p>
+  </div>
+
+  <h3>체크포인트 실사에서 나온 것</h3>
+  <p>프로젝트에 있는 ArcFace 가중치를 전부 해시 비교한 결과, 예상 밖의 사실이 드러났습니다.</p>
+  <div class="tw"><table>
+    <thead><tr><th>파일</th><th class="num">파라미터</th><th>가중치</th></tr></thead>
+    <tbody>
+      <tr><th>SimSwap <code>arcface_checkpoint.tar</code></th><td class="num">52.2M</td><td rowspan="4"><strong>796개 텐서 전부 최대차 0.0 — 전부 동일</strong></td></tr>
+      <tr><th>FaceShield <code>arcface50_checkpoint.tar</code></th><td class="num">52.2M</td></tr>
+      <tr><th>FaceShield <code>arcface100_checkpoint.tar</code></th><td class="num">52.2M</td></tr>
+      <tr><th>TAFIM <code>arcface.pth</code></th><td class="num">52.2M</td></tr>
+    </tbody>
+  </table></div>
+  <p>두 가지 함의가 있습니다. <strong>FaceShield의 "ArcFace-50 + ArcFace-100 앙상블"은 앙상블이 아닙니다</strong> — 같은 인코더를 두 번 센 것이고, 그들의 SimSwap 평가는 white-box입니다. 그리고 우리가 IR-SE 슬롯에 쓸 수 있는 독립 체크포인트가 프로젝트 안에 <strong>하나도 없습니다</strong>.</p>
+
+  <div class="verdict">
+    <span class="lbl">확정</span>
+    <span class="val">s_id = max( glintr100 , IR-SE-101 , FaceNet )
+τ_arc = −0.50    병합 = max (minimax)</span>
+  </div>
+
+  <div class="tw"><table>
+    <thead><tr><th>인코더</th><th>구조 / 학습데이터</th><th>전처리 (정확히 복제)</th></tr></thead>
+    <tbody>
+      <tr><th>glintr100</th><td class="dim">IR-100 / Glint360K</td><td class="dim">grid_sample 정렬 112, (x/255−0.5)/0.5, onnx2torch</td></tr>
+      <tr><th>IR-SE-101</th><td class="dim">IR-SE-101 / MS1M</td><td class="dim">ImageNet 정규화, nearest 112</td></tr>
+      <tr><th>FaceNet</th><td class="dim">InceptionResNetV1 / VGGFace2</td><td class="dim">bilinear 160, (x·255−127.5)/128</td></tr>
+    </tbody>
+  </table></div>
+  <p>전처리를 인코더마다 원본 그대로 복제한 것이 핵심입니다. 앞서 bilinear/nearest 하나로 결과가 뒤집혔던 경험 때문입니다. 여기에 EOT(랜덤 리사이즈 왕복, K=4)를 얹어 리사이즈 변형에 대한 강건성을 확보합니다.</p>
+
+  <h3>남은 한계 — 논문에 명시</h3>
+  <div class="lessons">
+    <div class="lesson"><span class="k">01</span><div>
+      <h4>UniFace는 막지 못합니다</h4>
+      <p>3인코더에서 ISM 0.318로 임계 0.30을 넘지 못합니다. 신원 인코더가 ONNX 그래프에 내장돼 외부 임베딩을 아예 받지 않는 유일한 모델입니다. 4번째 인코더로 0.296까지 내려가지만 전체 통합으로는 유의하지 않아 채택하지 않았습니다.</p></div></div>
+    <div class="lesson"><span class="k">02</span><div>
+      <h4>SimSwap과 InstantID는 white-box입니다</h4>
+      <p>SimSwap은 IR-SE-101, InstantID는 glintr100을 씁니다 — 둘 다 우리 공격 인코더와 동일 가중치입니다. 두 모델의 수치는 전이 근거로 쓸 수 없고 각주가 필요합니다. 다만 FaceShield도 동일한 상태이며 이를 밝히지 않았습니다.</p></div></div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="parthead"><span class="partnum">Q2</span><h2>앙상블 가중치 측정</h2></div>
+  <p class="q">손실항의 비율을 무엇으로, 어떻게 정할 것인가</p>
+
+  <h3>λ를 3개에서 2개로</h3>
+  <p>처음엔 λ가 셋이었습니다(<code>vae</code>, <code>arc</code>, <code>net</code>). 힌지가 단조라 <code>h(max(a,b)) = max(h(a),h(b))</code>가 성립하므로, 신원 항들을 max로 병합해 하나로 묶었습니다. 여기에 이진탐색되는 <code>c</code>가 전체 스케일을 흡수하므로 <strong>실제 자유도는 1</strong>, 즉 <code>λ_vae : λ_id</code> 비율 하나입니다.</p>
+  <p>0을 포함한 비율은 제외했습니다. 어떤 항을 아예 끄는 것은 비율 설계가 아니라 ablation이고, 이미 별도로 수행했습니다.</p>
+
+  <h3>DLW를 검토하고 기각한 이유</h3>
+  <p>고정 비율 대신 NullSwap의 Dynamic Loss Weighting을 쓸 수 있는지 검토했습니다. 손실 분산과 상대 개선률로 가중치를 매 스텝 조정하는 방식입니다.</p>
+  <div class="tw"><table>
+    <thead><tr><th>비교</th><th class="num">평균 CIDR</th><th class="num">L2</th><th class="num">통합 t</th><th>판정</th></tr></thead>
+    <tbody>
+      <tr><th>max (3인코더, τ −0.50)</th><td class="num">0.462</td><td class="num">22.8</td><td class="num dim">기준</td><td></td></tr>
+      <tr><th>DLW (동일 τ)</th><td class="num">0.444</td><td class="num">21.3</td><td class="num">+2.63</td><td><span class="chip hold">예산 불일치</span></td></tr>
+      <tr><th>DLW (τ −0.60, 예산매칭)</th><td class="num">0.461</td><td class="num">23.4</td><td class="num">−0.02</td><td><span class="chip no">max와 동일</span></td></tr>
+    </tbody>
+  </table></div>
+  <p>동일 τ에서는 DLW가 나빠 보였지만, 그건 DLW가 <strong>더 적은 섭동으로 제약을 만족시키고 멈췄기</strong> 때문이었습니다. 예산을 맞추자 차이가 정확히 사라졌습니다.</p>
+  <p>성능이 같다면 하이퍼파라미터 넷(α, β₀, β*, K)이 늘어날 이유가 없습니다. <strong>NullSwap이 DLW를 쓴 이유는 학습 기반이라 에폭에 걸쳐 손실 균형이 무너지기 때문인데, 우리는 이미지별 CW 최적화라 그 문제가 애초에 존재하지 않습니다.</strong> 이건 논문에 쓸 만한 관찰입니다.</p>
+
+  <div class="note">
+    <span class="tag">방법론 원칙</span>
+    <p><strong>섭동 예산이 다른 두 조건은 비교할 수 없습니다.</strong> 전이는 제약 달성 깊이보다 섭동 크기를 더 따라갑니다. 이 원칙을 세우기 전에 내렸던 결론 두 개가 뒤집혔습니다 — DLW 열등 판정과 3인코더 우위 판정 모두, 예산을 맞추고 나서야 진짜 답이 나왔습니다.</p>
+  </div>
+
+  <h3>λ 스윕 결과</h3>
+  <p>5비율 × 소스 20장, 전 비율 공통 성공 17장으로 비교했습니다.</p>
+  <div class="tw"><table>
+    <thead><tr><th>λ_vae : λ_id</th><th class="num">성공률</th><th class="num">s_vae</th><th class="num">s_id</th><th class="num">PSNR</th><th class="num">VAE CIDR</th><th class="num">ID CIDR</th></tr></thead>
+    <tbody>
+      <tr><th>4 : 1</th><td class="num">19/20</td><td class="num">0.056</td><td class="num">−0.590</td><td class="num">31.57</td><td class="num">0.591</td><td class="num">0.377</td></tr>
+      <tr><th>2 : 1</th><td class="num">19/20</td><td class="num">0.065</td><td class="num">−0.577</td><td class="num">31.84</td><td class="num">0.583</td><td class="num">0.376</td></tr>
+      <tr><th>1 : 1</th><td class="num">19/20</td><td class="num">0.068</td><td class="num">−0.591</td><td class="num">31.72</td><td class="num">0.589</td><td class="num"><strong>0.393</strong></td></tr>
+      <tr><th>1 : 2</th><td class="num">18/20</td><td class="num">0.072</td><td class="num">−0.599</td><td class="num">30.45</td><td class="num">0.610</td><td class="num dim">—</td></tr>
+      <tr><th>1 : 4</th><td class="num"><strong>17/20</strong></td><td class="num">0.080</td><td class="num">−0.584</td><td class="num">29.25</td><td class="num"><strong>0.622</strong></td><td class="num dim">—</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>세 가지가 읽힙니다.</p>
+  <p><strong>s_id는 전 비율에서 평탄합니다</strong>(−0.577 ~ −0.600). 신원 제약은 가중치와 무관하게 늘 달성됩니다. <strong>구속 조건은 VAE 쪽</strong>이고, 실패는 전부 거기서 발생하며 s_vae만 λ_id에 따라 단조 악화합니다.</p>
+  <p>그리고 <strong>VAE CIDR이 가장 높은 건 1:4입니다</strong>. 하지만 이건 진짜 이득이 아닙니다 — λ_id를 키우면 총 섭동이 커지고(L2 47.6 → 65.5) 전이가 그걸 따라간 것입니다. 대신 성공률이 무너집니다.</p>
+
+  <div class="note">
+    <span class="tag">기각 사유</span>
+    <p>공격 실패 시 δ=0, 즉 <strong>원본이 그대로 저장</strong>됩니다. 1:4는 20장 중 3장이 완전 무방비가 된다는 뜻입니다. 방어 기법에서 15% 미보호는 CIDR 몇 점과 바꿀 수 없습니다.</p>
+  </div>
+
+  <div class="verdict">
+    <span class="lbl">확정</span>
+    <span class="val">λ_vae : λ_id = 1 : 1
+τ_vae = 0.10    τ_arc = −0.50</span>
+  </div>
+  <p>전체 성공률을 유지하는 세 비율(4:1, 2:1, 1:1)은 VAE에서 통계적으로 구분되지 않습니다(1:1 vs 4:1 통합 t=0.41). 그중 1:1이 ID 그룹에서 가장 높고, 비대칭 가정이 없어 방어하기도 가장 쉽습니다.</p>
+
+  <h3>λ와 τ의 역할 구분</h3>
+  <p>스윕이 실제로 알려준 가장 유용한 사실은 비율 자체가 아닙니다. <strong>λ 비율은 목적 간 배분이 아니라 섭동 예산 손잡이로 작동합니다.</strong> 두 항의 담당 영역이 겹치지 않으니(ID는 GAN·Diffusion, VAE는 VAE 모델) 배분할 것이 애초에 없고, 비율을 흔들면 총 섭동량이 바뀔 뿐입니다.</p>
+  <p>실제 강도 조절은 <strong>τ가 담당</strong>합니다. 그래서 운영 지점은 τ_vae(0.10 / 0.25)로 잡고, λ는 1:1로 고정하는 것이 구조적으로 맞습니다.</p>
+</section>
+
+<section class="part">
+  <div class="parthead"><span class="partnum">—</span><h2>두 결정에서 얻은 방법론</h2></div>
+  <p class="q">다음 실험에도 그대로 적용할 규칙</p>
+  <div class="lessons">
+    <div class="lesson"><span class="k">01</span><div>
+      <h4>예산을 맞추지 않은 비교는 무효</h4>
+      <p>전이는 섭동 크기에 강하게 반응합니다. 조건 간 L2가 다르면 성능 차이가 예산 차이로 오염됩니다. DLW와 3인코더, 두 판정 모두 예산 매칭 후에야 답이 확정됐습니다.</p></div></div>
+    <div class="lesson"><span class="k">02</span><div>
+      <h4>N=3으로는 아무것도 확정하지 못함</h4>
+      <p>소표본에서 유의해 보였던 결론이 두 번 뒤집혔습니다. 4번째 인코더의 +0.020은 N=19에서 사라졌고, "UniFace 임계 돌파, 6/6 달성"은 ISM 0.237이 0.318로 바뀌며 무효가 됐습니다. 0.05 미만 차이는 N=19 이상에서만 판단합니다.</p></div></div>
+    <div class="lesson"><span class="k">03</span><div>
+      <h4>가중치 파일은 해시로 확인</h4>
+      <p>이름이 다르다고 다른 모델이 아닙니다. FaceShield의 "2모델 앙상블"이 실제로는 SimSwap의 인코더 하나였다는 사실은 텐서 단위 비교로만 드러났습니다. white-box 여부 판정이 여기에 걸려 있습니다.</p></div></div>
+    <div class="lesson"><span class="k">04</span><div>
+      <h4>성공률은 평균 성능보다 우선</h4>
+      <p>실패한 이미지는 δ=0으로 저장되어 무방비가 됩니다. 평균 CIDR이 높아도 미보호 비율이 늘면 방어 기법으로서 쓸 수 없습니다.</p></div></div>
+  </div>
+</section>
+</div>

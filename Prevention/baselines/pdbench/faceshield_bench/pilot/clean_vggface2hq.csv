@@ -1,0 +1,2 @@
+pair_id,source,target
+vggface2hq_000,/data2/FaceDataset/VGGFace2-HQ/images/VGGface2_None_norm_512_true_bygfpgan/n000910/0002_01.jpg,/data2/FaceDataset/VGGFace2-HQ/images/VGGface2_None_norm_512_true_bygfpgan/n000616/0003_01.jpg

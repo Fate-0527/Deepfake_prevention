@@ -1,0 +1,2 @@
+pair_id,source,target
+vggface2hq_000,/data2/deepfake/DeepFake_Prevention/Prevention/pdbench/faceshield_bench/out/vggface2hq/cmua/protected/000.png,/data2/FaceDataset/VGGFace2-HQ/images/VGGface2_None_norm_512_true_bygfpgan/n000616/0003_01.jpg

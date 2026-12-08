@@ -1,0 +1,22 @@
+{
+  "protocol": "FaceShield 100 source-target pairs/dataset",
+  "datasets": {
+    "celebahq": {
+      "n": 100,
+      "source_note": "200 distinct images; identity labels unavailable -> distinct-image approx (not guaranteed identity-disjoint)"
+    },
+    "vggface2hq": {
+      "n": 100,
+      "source_note": "200 DISTINCT identities (100 src + 100 tgt, 1 img each), fully identity-disjoint. Extracted from VGGFac01.zip."
+    }
+  },
+  "methods": [
+    "faceshield",
+    "pgd",
+    "leat",
+    "disrupting",
+    "anti",
+    "cmua",
+    "df_rap"
+  ]
+}

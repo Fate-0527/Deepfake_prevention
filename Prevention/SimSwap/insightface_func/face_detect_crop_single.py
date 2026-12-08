@@ -48,7 +48,7 @@ class Face_detect_crop:
         self.det_model = self.models['detection']
 
 
-    def prepare(self, ctx_id, det_thresh=0.5, det_size=(640, 640), mode ='None'):
+    def prepare(self, ctx_id, det_thresh=0.5, det_size=(640, 640), mode='None'):
         self.det_thresh = det_thresh
         self.mode = mode
         assert det_size is not None
@@ -74,13 +74,13 @@ class Face_detect_crop:
         #     kps = None
         #     if kpss is not None:
         #         kps = kpss[i]
-        #     M, _ = face_align.estimate_norm(kps, crop_size, mode ='None') 
+        #     M, _ = face_align.estimate_norm(kps, crop_size, mode='None') 
         #     align_img = cv2.warpAffine(img, M, (crop_size, crop_size), borderValue=0.0)
         # for i in range(bboxes.shape[0]):
         #     kps = None
         #     if kpss is not None:
         #         kps = kpss[i]
-        #     M, _ = face_align.estimate_norm(kps, crop_size, mode ='None') 
+        #     M, _ = face_align.estimate_norm(kps, crop_size, mode='None') 
         #     align_img = cv2.warpAffine(img, M, (crop_size, crop_size), borderValue=0.0)
 
         det_score = bboxes[..., 4]

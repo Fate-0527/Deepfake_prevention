@@ -1,0 +1,4 @@
+pair_id,source,target
+p000,/data2/FaceDataset/VGGFace2-HQ/images/VGGface2_None_norm_512_true_bygfpgan/n000476/0007_01.jpg,/data2/FaceDataset/VGGFace2-HQ/images/VGGface2_None_norm_512_true_bygfpgan/n000767/0002_01.jpg
+p001,/data2/FaceDataset/VGGFace2-HQ/images/VGGface2_None_norm_512_true_bygfpgan/n000204/0003_01.jpg,/data2/FaceDataset/VGGFace2-HQ/images/VGGface2_None_norm_512_true_bygfpgan/n000906/0003_01.jpg
+p002,/data2/FaceDataset/VGGFace2-HQ/images/VGGface2_None_norm_512_true_bygfpgan/n000158/0002_01.jpg,/data2/FaceDataset/VGGFace2-HQ/images/VGGface2_None_norm_512_true_bygfpgan/n000126/0004_01.jpg

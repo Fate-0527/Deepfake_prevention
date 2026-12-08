@@ -1,0 +1,15 @@
+dataset,method,ISM_clean,ISM_prot,CIDR,PSNR,SSIM,n
+celebahq,faceshield,0.4354,0.2844,0.211,36.98,0.959,100
+celebahq,pgd,0.4354,0.1446,0.34,35.39,0.905,100
+celebahq,leat,0.4354,-0.0863,0.48,35.3,0.903,100
+celebahq,disrupting,0.4354,0.1913,0.302,33.51,0.903,100
+celebahq,anti,0.4354,0.3657,0.11,40.89,0.979,100
+celebahq,cmua,0.4354,0.4286,0.012,32.33,0.824,100
+celebahq,df_rap,0.4354,0.1967,0.297,34.43,0.893,100
+vggface2hq,faceshield,0.3152,0.2558,0.08,36.54,0.955,65
+vggface2hq,pgd,0.3152,0.1839,0.161,34.37,0.894,65
+vggface2hq,leat,0.3152,0.0625,0.27,34.3,0.892,63
+vggface2hq,disrupting,0.3152,0.2243,0.117,32.64,0.891,61
+vggface2hq,anti,0.3152,0.2913,0.034,38.05,0.973,63
+vggface2hq,cmua,0.3152,0.3184,0.0,31.84,0.811,58
+vggface2hq,df_rap,0.3152,0.2282,0.113,33.49,0.878,65

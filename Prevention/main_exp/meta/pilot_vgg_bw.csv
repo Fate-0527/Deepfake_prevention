@@ -1,0 +1,4 @@
+pair_id,source,target
+p000,/tmp/mainexp/img_pilot_vgg/p000_s_0007_01.png,/tmp/mainexp/img_pilot_vgg/p000_t_0002_01.png
+p001,/tmp/mainexp/img_pilot_vgg/p001_s_0003_01.png,/tmp/mainexp/img_pilot_vgg/p001_t_0003_01.png
+p002,/tmp/mainexp/img_pilot_vgg/p002_s_0002_01.png,/tmp/mainexp/img_pilot_vgg/p002_t_0004_01.png

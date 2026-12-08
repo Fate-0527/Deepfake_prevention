@@ -1,0 +1,10 @@
+Loading simswap: SimSwap for AE-based face swapping
+Loading SimSwap Generator from /data2/deepfake/DeepFake_Prevention/Prevention/pdbench/deepfake_generators/SimSwap/checkpoints/people/latest_net_G.pth
+Loading ArcFace from /data2/deepfake/DeepFake_Prevention/Prevention/pdbench/deepfake_generators/SimSwap/arcface_model/arcface_checkpoint.tar
+SimSwap model loaded successfully
+vggface2hq 20/100
+vggface2hq 40/100
+vggface2hq 60/100
+vggface2hq 80/100
+vggface2hq 100/100
+DFRAP_DONE vggface2hq
