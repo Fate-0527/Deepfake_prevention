@@ -52,4 +52,4 @@ Step1X-Edit·BAGEL·OmniGen2 원본 저장소와 우리가 고친 부분은 [../
 
 - 경로: `/data2/deepfake/DeepFake_Prevention/Prevention/cross_model_ablation`
 - 환경: OmniGen2 `~/miniforge3/envs/omnigen2`, BAGEL `/data2/cache/pipeline/envs/bagel`,
-  Qwen `~/miniforge3/envs/qwen-edit`
+  Qwen `/data2/cache/pipeline/envs/protect_image` (계획서에는 `qwen-edit` 환경도 적혀 있으나 지금 서버에는 없다)
