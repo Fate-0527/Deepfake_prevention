@@ -1,0 +1,55 @@
+diff --git a/models/guided_diffusion/gaussian_diffusion.py b/models/guided_diffusion/gaussian_diffusion.py
+index 87fea2b..e365412 100644
+--- a/models/guided_diffusion/gaussian_diffusion.py
++++ b/models/guided_diffusion/gaussian_diffusion.py
+@@ -173,7 +173,18 @@ class GaussianDiffusion:
+             / (1.0 - self.alphas_cumprod)
+         )
+ 
++        import torch.optim as _torch_optim
++        original_setstate = _torch_optim.SGD.__setstate__
++        def patched_setstate(self, state):
++            if not hasattr(self, 'defaults'):
++                self.defaults = {}
++            original_setstate(self, state)
++        _torch_optim.SGD.__setstate__ = patched_setstate
++
+         netArc_checkpoint = torch.load('./checkpoints/Arcface.tar')
++        
++        _torch_optim.SGD.__setstate__ = original_setstate
++
+         netArc = netArc_checkpoint['model'].module
+         self.netArc = netArc.to('cuda').eval()
+ 
+diff --git a/optimization/image_editor.py b/optimization/image_editor.py
+index ea50dd6..8bf0c74 100644
+--- a/optimization/image_editor.py
++++ b/optimization/image_editor.py
+@@ -110,7 +110,18 @@ class ImageEditor:
+         self.image_augmentations = ImageAugmentations(112, self.args.aug_num)
+         self.metrics_accumulator = MetricsAccumulator()
+ 
++        import torch.optim as _torch_optim
++        original_setstate = _torch_optim.SGD.__setstate__
++        def patched_setstate(self, state):
++            if not hasattr(self, 'defaults'):
++                self.defaults = {}
++            original_setstate(self, state)
++        _torch_optim.SGD.__setstate__ = patched_setstate
++
+         netArc_checkpoint = torch.load('./checkpoints/Arcface.tar')
++        
++        _torch_optim.SGD.__setstate__ = original_setstate
++
+         netArc = netArc_checkpoint['model'].module
+         self.netArc = netArc.to(self.device).eval()
+ 
+@@ -120,7 +131,7 @@ class ImageEditor:
+         self.netSeg.eval()
+ 
+         self.netGaze = Gaze_estimator().to(self.device)
+-        self.fa = face_alignment.FaceAlignment(face_alignment.LandmarksType._2D, flip_input=False)
++        self.fa = face_alignment.FaceAlignment(face_alignment.LandmarksType.TWO_D, flip_input=False)
+ 
+         print('done')
+         

@@ -1,0 +1,163 @@
+diff --git a/ldm/data/portrait.py b/ldm/data/portrait.py
+index 3548809..c957535 100644
+--- a/ldm/data/portrait.py
++++ b/ldm/data/portrait.py
+@@ -36,6 +36,13 @@ class Portrait(Dataset):
+         self.tgt_list = [x for x in self.tgt_list if x not in self.error_img['target']]
+         self.tgt_list.sort()
+         
++        # DIFFSWAP_PAIRED=1 이면 소스-타겟 1:1 페어링 (파일명 일치 기준). 기본은 기존 전조합.
++        self.paired = os.environ.get('DIFFSWAP_PAIRED', '0') == '1'
++        if self.paired:
++            common = sorted(set(self.src_list) & set(self.tgt_list))
++            self.src_list = common
++            self.tgt_list = common
++            print(f'[paired] 1:1 페어 {len(common)}쌍')
+         print(f'len(self.src_list): {len(self.src_list)}')
+         self.affine_thetas = json.load(open(f'{root}/affine_theta.json'))
+         
+@@ -60,11 +67,16 @@ class Portrait(Dataset):
+             self.dilate_kernel = np.ones((11, 11), np.uint8)
+ 
+     def __len__(self):
++        if getattr(self, 'paired', False):
++            return len(self.src_list)
+         return len(self.src_list) * len(self.tgt_list) # 9 * 1039 = 9351
+     
+     def __getitem__(self, index): # index: 0 - 9350
+-        src_index = floor(index / len(self.tgt_list)) # 0 - 8
+-        tgt_index = index - len(self.tgt_list) * src_index # 0 - 1038
++        if getattr(self, 'paired', False):
++            src_index = tgt_index = index
++        else:
++            src_index = floor(index / len(self.tgt_list)) # 0 - 8
++            tgt_index = index - len(self.tgt_list) * src_index # 0 - 1038
+         batch = {}
+         
+         for type in ['source', 'target']:
+diff --git a/pipeline.py b/pipeline.py
+index 7175f8b..4eb4762 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -39,12 +39,37 @@ def jpg2png(jpg_path = 'data/portrait_jpg', png_path = 'data/portrait'):
+ detector = dlib.get_frontal_face_detector()
+ landmark_predictor = dlib.shape_predictor('checkpoints/shape_predictor_68_face_landmarks.dat')
+ 
++_CLAHE = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8, 8))
++_BBOX = None
++def _load_bbox():
++    # DIFFSWAP_BBOX_JSON: {"파일명": [l,t,r,b]} — dlib HOG 가 실패할 때만 쓰는 SCRFD 박스.
++    global _BBOX
++    if _BBOX is None:
++        pth = os.environ.get('DIFFSWAP_BBOX_JSON', '')
++        _BBOX = json.load(open(pth)) if pth and os.path.exists(pth) else {}
++    return _BBOX
++
+ def get_detect(image, iter):
++    # 원 구현은 업샘플 0..iter 만 시도하고 실패하면 이미지를 버린다.
++    # 대비 보정까지 단계적으로 시도해 버려지는 표본을 줄인다(검출기만 보강, 랜드마크 예측기는 동일).
+     for i in range(iter + 1): # the bigger, the slower
+         faces = detector(image,i)
+         if len(faces) >= 1:
+-            break
++            return faces
++    for variant in (_CLAHE.apply(image), cv2.equalizeHist(image)):
++        for i in range(iter + 2):
++            faces = detector(variant, i)
++            if len(faces) >= 1:
++                return faces
+     return faces
++
++def _fallback_rect(key, image):
++    """dlib 이 끝내 실패할 때: 미리 뽑아둔 SCRFD 박스, 없으면 중앙 박스."""
++    b = _load_bbox().get(key)
++    if b is not None:
++        return dlib.rectangle(int(b[0]), int(b[1]), int(b[2]), int(b[3]))
++    h, w = image.shape[:2]
++    return dlib.rectangle(int(w*0.18), int(h*0.18), int(w*0.82), int(h*0.82))
+     
+ def get_lmk_ori(data_path = 'data/portrait', save_path = 'data/portrait/landmark'):
+     all_lmk = {}
+@@ -64,9 +89,8 @@ def get_lmk_ori(data_path = 'data/portrait', save_path = 'data/portrait/landmark
+             imgray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+             faces = get_detect(imgray, 2)
+             if len(faces) == 0:
+-                print('error', type, img)
+-                os.remove(os.path.join(data_path, type, img))
+-                continue
++                print('fallback', type, img, flush=True)
++                faces = [_fallback_rect(f'{type}/{img}', image)]
+             if len(faces) > 1:
+                 print('> 1', type, img)
+                 face = dlib.rectangle(faces[0].left(), faces[0].top(), faces[0].right(), faces[0].bottom())
+@@ -111,9 +135,8 @@ def get_lmk_256(data_path = 'data/portrait/align', save_path = 'data/portrait/la
+             imgray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+             faces = get_detect(imgray, 2)
+             if len(faces) == 0:
+-                print('error', type, img)
+-                error_img[type].append(img)
+-                continue
++                print('fallback256', type, img, flush=True)
++                faces = [_fallback_rect(f'align/{type}/{img}', image)]
+             if len(faces) > 1:
+                 print('> 1', type, img)
+                 face = dlib.rectangle(faces[0].left(), faces[0].top(), faces[0].right(), faces[0].bottom())
+@@ -412,10 +435,15 @@ if __name__ == '__main__':
+     os.system('bash data_preprocessing/detection/run_detect_faces_portrait.sh')
+     print('running mtcnn')
+     os.system('python data_preprocessing/detection/merge_mtcnn_portrait.py')
++    # MTCNN 이 정렬 크롭에서 실패한 항목을 SCRFD 5점으로 보충한다.
++    # (dlib 과 별개의 세 번째 검출기라 앞 단계 보강만으로는 표본이 계속 유실됐다)
++    _fp = os.environ.get('DIFFSWAP_MTCNN_FILL_PY', '')
++    if _fp:
++        os.system(f'{_fp} fill_mtcnn_scrfd.py data/portrait/mtcnn/mtcnn_256.json data/portrait/align')
+     print('obtain the parameters of affine transformation')
+     os.system('python -m data_preprocessing.align.face_align_portrait')
+     
+     save_mask()
+-    os.system('CUDA_VISIBLE_DEVICES=0 bash tests/face_swap.sh')
++    os.system(f'CUDA_VISIBLE_DEVICES={os.environ.get("DIFFSWAP_GPU", "0")} bash tests/face_swap.sh')
+     repair_by_mask()
+     paste()
+\ No newline at end of file
+diff --git a/utils/portrait.py b/utils/portrait.py
+index 3548809..c870bd9 100644
+--- a/utils/portrait.py
++++ b/utils/portrait.py
+@@ -35,7 +35,16 @@ class Portrait(Dataset):
+         self.tgt_list = os.listdir(f'{root}/target') 
+         self.tgt_list = [x for x in self.tgt_list if x not in self.error_img['target']]
+         self.tgt_list.sort()
+-        
++
++        # DIFFSWAP_PAIRED=1 이면 소스-타겟 1:1 페어링 (파일명 일치 기준). 기본은 기존 전조합.
++        # ldm/data/portrait.py 와 동일한 게이트 — save_mask() 가 전조합을 돌지 않도록.
++        self.paired = os.environ.get('DIFFSWAP_PAIRED', '0') == '1'
++        if self.paired:
++            common = sorted(set(self.src_list) & set(self.tgt_list))
++            self.src_list = common
++            self.tgt_list = common
++            print(f'[paired] 1:1 페어 {len(common)}쌍')
++
+         print(f'len(self.src_list): {len(self.src_list)}')
+         self.affine_thetas = json.load(open(f'{root}/affine_theta.json'))
+         
+@@ -60,11 +69,16 @@ class Portrait(Dataset):
+             self.dilate_kernel = np.ones((11, 11), np.uint8)
+ 
+     def __len__(self):
++        if getattr(self, 'paired', False):
++            return len(self.src_list)
+         return len(self.src_list) * len(self.tgt_list) # 9 * 1039 = 9351
+     
+     def __getitem__(self, index): # index: 0 - 9350
+-        src_index = floor(index / len(self.tgt_list)) # 0 - 8
+-        tgt_index = index - len(self.tgt_list) * src_index # 0 - 1038
++        if getattr(self, 'paired', False):
++            src_index = tgt_index = index
++        else:
++            src_index = floor(index / len(self.tgt_list)) # 0 - 8
++            tgt_index = index - len(self.tgt_list) * src_index # 0 - 1038
+         batch = {}
+         
+         for type in ['source', 'target']:
