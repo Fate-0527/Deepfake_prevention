@@ -24,6 +24,23 @@ This repository is a curated collection of various open-source frameworks and to
 
 ---
 
+## 🧪 Experiment Records (Deepfake prevention, 2026-06 ~ 11)
+
+Records of proactive face-swap defense experiments (protective perturbations on the identity source image). The documents are written in Korean.
+
+- **[EXPERIMENTS.md](EXPERIMENTS.md)** — research flow: question → work → results → conclusion for each stage
+- **[REPRODUCE.md](REPRODUCE.md)** — reproduction guide: server paths, environments, data/weight locations, run commands
+
+| Folder | Contents |
+|---|---|
+| [`Prevention/no_prompt_image_edit/`](Prevention/no_prompt_image_edit/), [`Prevention/Instant/InstantID-faceswap/`](Prevention/Instant/InstantID-faceswap/) | ① DiffFace/DiffSwap patches, first InstantID C&W experiment |
+| [`Prevention/qwen_edit_attack/`](Prevention/qwen_edit_attack/) | ② VAE-path attack on Qwen-Image-Edit |
+| [`Prevention/cross_model_ablation/`](Prevention/cross_model_ablation/) | ③ Channel ablation across 6 editing models |
+| [`Prevention/swap_runners/`](Prevention/swap_runners/), [`Prevention/abl/`](Prevention/abl/), [`Prevention/main_exp/`](Prevention/main_exp/), [`Prevention/baselines/`](Prevention/baselines/) | ④ Swap-model runners, encoder ablation, loss design records, upstream repositories |
+| [`Prevention/exp256/`](Prevention/exp256/) | ⑥ 256-resolution experiments (sub-stages 01–07) |
+
+---
+
 ## 🛠 Git Management & Cleanup Policy
 
 To keep the repository slim and prevent upload errors with large binary files, the following policies are enforced:

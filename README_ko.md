@@ -24,6 +24,24 @@
 
 ---
 
+## 🧪 실험 기록 (Deepfake prevention, 2026-06 ~ 11)
+
+소스 얼굴에 보호 섭동을 넣어 얼굴 교체를 막는 선제 방어 실험 기록입니다.
+
+- **[EXPERIMENTS.md](EXPERIMENTS.md)** — 연구 흐름: 단계별 질문 → 한 일 → 결과 → 결론
+  (① DiffFace·DiffSwap·InstantID → ② Qwen VAE 경로 → ③ 채널 절제 → ④ 10종 벤치마크·인코더 절제 → ⑤ ε=8 논문 실험 → ⑥ exp256)
+- **[REPRODUCE.md](REPRODUCE.md)** — 재현 가이드: 서버 경로, 실행 환경, 데이터·가중치 위치, 단계별 실행 명령
+
+| 폴더 | 내용 |
+|---|---|
+| [`Prevention/no_prompt_image_edit/`](Prevention/no_prompt_image_edit/), [`Prevention/Instant/InstantID-faceswap/`](Prevention/Instant/InstantID-faceswap/) | ① DiffFace·DiffSwap 수정본, InstantID C&W 첫 실험 |
+| [`Prevention/qwen_edit_attack/`](Prevention/qwen_edit_attack/) | ② Qwen-Image-Edit VAE 경로 공격 |
+| [`Prevention/cross_model_ablation/`](Prevention/cross_model_ablation/) | ③ 편집 모델 6종 채널 절제 |
+| [`Prevention/swap_runners/`](Prevention/swap_runners/), [`Prevention/abl/`](Prevention/abl/), [`Prevention/main_exp/`](Prevention/main_exp/), [`Prevention/baselines/`](Prevention/baselines/) | ④ 교체 모델 실행기, 인코더 절제, 손실 설계 기록, 외부 저장소 목록 |
+| [`Prevention/exp256/`](Prevention/exp256/) | ⑥ 256 해상도 실험 (하위 단계 01~07) |
+
+---
+
 ## 🛠 Git 관리 및 정리 정책 (Git Management Policy)
 
 저장소 크기를 슬림하게 유지하고, 대용량 바이너리 데이터 업로드 오류를 방지하기 위해 다음과 같이 정리되었습니다:
