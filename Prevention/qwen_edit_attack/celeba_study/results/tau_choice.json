@@ -1,0 +1,70 @@
+{
+ "chosen_tau": 0.1,
+ "rule": "loosest tau within 1 image of best protection count; tie-break lower mean LPIPS",
+ "threshold": 0.3,
+ "table": [
+  {
+   "tau": 0.3,
+   "n": 20,
+   "protected": 16,
+   "rate": 0.8,
+   "mean_ism": 0.199065,
+   "mean_lpips": 0.173619,
+   "mean_L2": 26.295226955413817
+  },
+  {
+   "tau": 0.25,
+   "n": 20,
+   "protected": 17,
+   "rate": 0.85,
+   "mean_ism": 0.188465,
+   "mean_lpips": 0.2135275,
+   "mean_L2": 32.12105665206909
+  },
+  {
+   "tau": 0.2,
+   "n": 20,
+   "protected": 17,
+   "rate": 0.85,
+   "mean_ism": 0.15508999999999998,
+   "mean_lpips": 0.24476350000000005,
+   "mean_L2": 37.00448093414307
+  },
+  {
+   "tau": 0.15,
+   "n": 20,
+   "protected": 17,
+   "rate": 0.85,
+   "mean_ism": 0.13238,
+   "mean_lpips": 0.2705955000000001,
+   "mean_L2": 41.967748165130615
+  },
+  {
+   "tau": 0.1,
+   "n": 20,
+   "protected": 19,
+   "rate": 0.95,
+   "mean_ism": 0.105235,
+   "mean_lpips": 0.3179545,
+   "mean_L2": 52.19530963897705
+  },
+  {
+   "tau": 0.0,
+   "n": 19,
+   "protected": 19,
+   "rate": 1.0,
+   "mean_ism": 0.0821,
+   "mean_lpips": 0.4054878947368421,
+   "mean_L2": 79.65276728178326
+  },
+  {
+   "tau": -0.1,
+   "n": 13,
+   "protected": 13,
+   "rate": 1.0,
+   "mean_ism": 0.052446153846153844,
+   "mean_lpips": 0.4509646153846153,
+   "mean_L2": 100.8698817033034
+  }
+ ]
+}

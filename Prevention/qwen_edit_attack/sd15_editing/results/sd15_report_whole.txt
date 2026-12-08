@@ -1,0 +1,15 @@
+/data2/cache/pipeline/envs/protect_image/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/data2/cache/pipeline/envs/protect_image/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+Loading model from: /data2/cache/pipeline/envs/protect_image/lib/python3.11/site-packages/lpips/weights/v0.1/alex.pth
+n sources=20
+
+method             PSNR↑   SSIM↑  LPIPS↓ |  disrupt_LPIPS↑ disrupt_SSIM↓ BRISQUE_edit
+(은닉성)                                    |          (편집교란)
+ours               34.72   0.886   0.172 |           0.454         0.505        11.54  (n=20)
+ours_whole         30.76   0.745   0.355 |           0.627         0.347        28.74  (n=20)
+pg (PhotoGuard)    34.09   0.874   0.139 |           0.547         0.549        36.31  (n=20)
+pgd                30.68   0.747   0.399 |           0.643         0.447        35.25  (n=20)
+OW_DONE

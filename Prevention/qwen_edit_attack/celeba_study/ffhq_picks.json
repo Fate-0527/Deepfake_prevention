@@ -1,0 +1,72 @@
+[
+ {
+  "path": "/data2/FaceDataset/FFHQ/images/00028.webp",
+  "yaw": -0.9526209471776056,
+  "age": 77,
+  "sex": "M",
+  "face_frac": 0.38418009877204895
+ },
+ {
+  "path": "/data2/FaceDataset/FFHQ/images/00205.webp",
+  "yaw": -0.7236826253243578,
+  "age": 25,
+  "sex": "F",
+  "face_frac": 0.448594331741333
+ },
+ {
+  "path": "/data2/FaceDataset/FFHQ/images/00111.webp",
+  "yaw": -0.39461460495900313,
+  "age": 63,
+  "sex": "M",
+  "face_frac": 0.40621790289878845
+ },
+ {
+  "path": "/data2/FaceDataset/FFHQ/images/00089.webp",
+  "yaw": -0.3788490635426932,
+  "age": 26,
+  "sex": "F",
+  "face_frac": 0.4143884778022766
+ },
+ {
+  "path": "/data2/FaceDataset/FFHQ/images/00101.webp",
+  "yaw": -0.02522178155517589,
+  "age": 79,
+  "sex": "F",
+  "face_frac": 0.3860269784927368
+ },
+ {
+  "path": "/data2/FaceDataset/FFHQ/images/00259.webp",
+  "yaw": 0.07734429453410041,
+  "age": 69,
+  "sex": "M",
+  "face_frac": 0.38122159242630005
+ },
+ {
+  "path": "/data2/FaceDataset/FFHQ/images/00033.webp",
+  "yaw": 0.30369562756593665,
+  "age": 30,
+  "sex": "F",
+  "face_frac": 0.39479631185531616
+ },
+ {
+  "path": "/data2/FaceDataset/FFHQ/images/00009.webp",
+  "yaw": 0.40810150448574806,
+  "age": 56,
+  "sex": "M",
+  "face_frac": 0.3735679090023041
+ },
+ {
+  "path": "/data2/FaceDataset/FFHQ/images/00120.webp",
+  "yaw": 0.6714068708564781,
+  "age": 27,
+  "sex": "F",
+  "face_frac": 0.4301822781562805
+ },
+ {
+  "path": "/data2/FaceDataset/FFHQ/images/00060.webp",
+  "yaw": 1.097408166482799,
+  "age": 57,
+  "sex": "M",
+  "face_frac": 0.3966214060783386
+ }
+]

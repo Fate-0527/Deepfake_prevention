@@ -1,0 +1,20 @@
+
+=== CELEBAHQ_T010 EXPERIMENT, n=199 ===
+metric              mean    median       min       max
+MSE               0.0008    0.0006    0.0002    0.0061
+PSNR             32.0143   32.2735   22.1781   37.4670
+SSIM              0.8139    0.8298    0.5644    0.9142
+LPIPS_imp         0.3061    0.3014    0.1885    0.4658
+srcout_LPIPS      0.8929    0.8887    0.7674    1.1707
+BRISQUE_clean    43.7408   43.4510   33.2170   56.6920
+BRISQUE_prot     44.1522   44.0210   33.7730   54.2760
+ISM_clean         0.6051    0.6376   -0.0807    0.8893
+ISM_prot          0.1971    0.1964   -0.1130    0.5741
+CIDR              0.5125    0.5626    0.0000    0.8666
+
+protection rate (ISM_prot<0.30): 0.769 (153/199)
+
+effective N (ISM_clean>=0.30): 186/199
+CIDR over effective set: mean=0.5462 median=0.5694 (n=186)
+protection rate over effective set (ISM_prot<0.30): 0.763 (142/186)
+T010_METRICS_DONE

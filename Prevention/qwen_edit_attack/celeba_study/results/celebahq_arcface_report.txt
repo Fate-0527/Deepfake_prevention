@@ -1,0 +1,20 @@
+
+=== CELEBAHQ_ARCFACE EXPERIMENT, n=200 ===
+metric              mean    median       min       max
+MSE               0.0012    0.0012    0.0009    0.0013
+PSNR             29.1766   29.0923   28.9958   30.4214
+SSIM              0.6158    0.6096    0.5015    0.7394
+LPIPS_imp         0.2575    0.2539    0.0862    0.4796
+srcout_LPIPS      0.8934    0.8886    0.7597    1.1726
+BRISQUE_clean    43.7352   43.4310   33.2170   56.6920
+BRISQUE_prot     44.2398   43.8370   34.0950   54.1950
+ISM_clean         0.6045    0.6361   -0.0807    0.8893
+ISM_prot          0.5444    0.5910   -0.0637    0.8513
+CIDR              0.1799    0.1305    0.0000    0.8432
+
+protection rate (ISM_prot<0.30): 0.105 (21/200)
+
+effective N (ISM_clean>=0.30): 187/200
+CIDR over effective set: mean=0.1924 median=0.1506 (n=187)
+protection rate over effective set (ISM_prot<0.30): 0.102 (19/187)
+ARCFACE_METRICS_DONE

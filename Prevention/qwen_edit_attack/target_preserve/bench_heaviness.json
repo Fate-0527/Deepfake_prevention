@@ -1,0 +1,1 @@
+[{"m": "SegFormer MiT-B5", "params": 84607955, "macs": 99728490496.0, "ms": 26.2666654586792, "vram": 813.513216}, {"m": "BiSeNet ResNet18", "params": 13300416, "macs": 13387300864.0, "ms": 2.5849151611328125, "vram": 458.10688}, {"m": "ArcFace warp (no net)", "params": 0, "macs": 134048, "ms": 5.146880149841309, "vram": 0.0}]
