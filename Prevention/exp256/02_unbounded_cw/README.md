@@ -55,7 +55,6 @@ L∞ 예산을 없애고 τ 제약(hinge `max(s−τ, 0)`)과 L2 최소화만 �
 | `scripts/run_ablate_terms.sh`, `run_vaeoff.sh`, `run_texmask.sh` | 항 절제, VAE 항 끄기, 질감 가중 마스크 |
 | `scripts/make_*grid*.py`, `build_grids*.sh` | 비교 그리드 |
 | `results/SUMMARY.md` | 전 조건 요약 |
-| `results/HANDOFF_FOR_WRITING.md` | 이 시점의 연구 정리 (논문 서론·관련연구 작성용 인수인계 문서) |
 
 ## 실행
 
